@@ -6,10 +6,10 @@
 	- Lastly, it's important to start early. However, even if you're unable to keep up with the Weenix deadlines, you can still get this project done. It will just require a faster pace
 - As always, make sure to read through all of the documentation and resources we provide you. Even if you're strapped for time, this is a marathon -- not a sprint
 # Resources
-- [VM Handout](https://github.com/brown-cs1690/handout/wiki/VM)
+- [VM Handout](VM)
 - [VM Help Slides](https://docs.google.com/presentation/d/1lZe7ZiaGS-kZJWsZaRmWu08pJQX9qnszTFUXb6JaPmU/edit#slide=id.p1)
-- [Debugging Handout](https://github.com/brown-cs1690/handout/wiki/Debugging)
-- [Files and Memory Wiki](https://github.com/brown-cs1690/handout/wiki/Files-and-Memory-Wiki)
+- [Debugging Handout](Debugging)
+- [Files and Memory Wiki](Files-and-Memory-Wiki)
 # What is Virtual Memory (VM)?
 - Virtual Memory is a memory management technique that provides each process with its own "virtual" address space. Each virtual address points to somewhere in main memory where the data is stored.
    - Pros
