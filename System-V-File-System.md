@@ -1,11 +1,12 @@
 # System V File System
 
 ### Logistics
-> Remember to turn the `S5FS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
->
-> Also, it's important that your VFS code checks for as many errors as possible so that the file systems it runs (like S5FS) don't have to check for the same error cases. Assert statements are still your best friends.
->
-> The soft deadline for S5FS is **Wednesday, July 16th**. The only functions that you are required to implement are the ones that appear when you run `make nyi`.
+
+Remember to turn the `S5FS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
+
+Also, it's important that your VFS code checks for as many errors as possible so that the file systems it runs (like S5FS) don't have to check for the same error cases. Assert statements are still your best friends.
+
+The soft deadline for S5FS is **Wednesday, July 16th**. The only functions that you are required to implement are the ones that appear when you run `make nyi`.
 
 ## Additional Documentation
 **Please see the [System V File System Help Guide](System-V-File-System-Help-Guide) for helpful tips and clarifications!**
