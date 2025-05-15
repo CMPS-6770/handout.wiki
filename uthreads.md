@@ -7,13 +7,13 @@ condition variables, and a priority-based scheduler. Having completed
 this assignment, you should be able to write multi-threaded applications
 using your package instead of, say, *pthreads*. 
 
-Download the stencil [here](https://classroom.github.com/a/1IBioupc).
+Download the stencil [here](https://classroom.github.com/a/yOW3DXv5).
 
 If this is your first time installing a Github Classroom assignment, or you need a refresher, please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. This will walk you through how to get setup with Git and install an assignment. 
 
 Once the assignment is installed, ensure you are working in a Linux environment with the proper libraries installed.  Please see the [[Developing Locally Guide|Developing Locally Guide]] for more details. 
 
-Be sure to make commits frequently so you won’t lose your work! This project is due on **Feb 5th at 11:59 PM ET**. 
+Be sure to make commits frequently so you won’t lose your work! This project is due on **May 28th at 11:59 PM ET**. 
 
 Background
 ==========
@@ -333,7 +333,7 @@ Handing In
 ==========
 
 To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. 
-Remember to include a README that briefly describes any important design decisions you made and mentions known bugs! You can use the `cs1670_reformat` script to improve the format of your code, but you will not be graded on style (`./cs1670_reformat *.c *.h`). If you get the following error: `-bash: ./cs1670_reformat: /bin/bash^M: bad interpreter: No such file or directory`, running `dos2unix cs1670_reformat` should resolve it.
+Remember to include a README that briefly describes any important design decisions you made and mentions known bugs! You can use the `cmps6770_reformat` script to improve the format of your code, but you will not be graded on style (`./cmps6770_reformat *.c *.h`). If you get the following error: `-bash: ./cmps6770_reformat: /bin/bash^M: bad interpreter: No such file or directory`, running `dos2unix cmps6770_reformat` should resolve it.
 
 Grading
 =======
