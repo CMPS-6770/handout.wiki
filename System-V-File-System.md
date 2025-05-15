@@ -21,10 +21,8 @@ The System V File System, or “S5FS", is a file system based on the original Un
 In completing the S5FS assignment, you will provide its implementation for the full VFS interface. You will come across many different S5FS objects that interact with each other. Most of these object types are on-disk data structures – that is, the memory they occupy is actually being saved to disk (the only S5FS type which is not backed by disk is the struct representing the file system itself).
 
 ## Disk Layout
-<p align=center>
-[[figures/s5fs/layout.svg]]
-<p align=center><sup>The default disk layout for Weenix.</sup></p>
-</p>
+
+![s5fs layout](./figures/s5fs/layout.svg)
 
 ### Superblock
 
@@ -38,10 +36,9 @@ If an inode is not free, it represents a file presently on disk. The inode holds
 
 If an inode is free, it need only be marked as empty and contain the inode number of the next free inode in the free list (or `-1` if it is the last element in the list). Note that the inode number is of type `uint32_t`, so to check for `-1`, you will have to cast it, like so: `(uint32_t)-1`. This link is stored in the `s5_un` field and can be accessed with `s5_un.s5_next_free`.
 
-<p align=center>
-[[figures/s5fs/inode_with_indirect_block.svg]]
-<p align=center><sup>A node with an indirect block (data blocks not pictured).</sup></p>
-</p>
+
+![inode with indirect block (data blocks not pictured)](./figures/s5fs/inode_with_indirect_block.svg)
+
 
 As mentioned above, the location of the data blocks for a file are also stored in the inode for the file. Direct blocks are stored in the inode's `s5_direct_blocks` array, which contains disk block numbers where the information for a particular data block is stored on disk (thus, disk block numbers are pointers, not memory addresses). The inode itself holds `S5_NDIRECT_BLOCKS` data block numbers, but this is not usually enough for a large-ish file. Luckily, S5FS inodes for “large” files also contain a pointer to a singular indirect block, `s5_indirect_block`, which is a disk block filled with a mapping from more data block numbers to other disk blocks. It is able to store up to `S5_BLOCK_SIZE / sizeof(uint32_t)` more block numbers. In a production file system, you should be able to support arbitrarily long files, which would require arbitrarily long indirect block chains (or, more likely, B-trees), but in Weenix we choose to only implement a single indirect block for simplicity. This means that there is a maximum file size; make sure you handle this error case correctly.
 
@@ -127,7 +124,6 @@ Be sure that your link counts are correct (`calculate_refcounts()` will calculat
 To ease the difficulty of debugging your file system code, we have provided a couple of utilities to help you develop. The `fsmaker` utility will come in handy for inspecting blocks, inodes, and other data structures on your virtual machine’s disk. A useful command is `./fsmaker -i disk0.img`, which allows you to inspect information stored in a particular inode. To read more about how to use fsmaker, run `./fsmaker –h` from the root of your development directory. Your disks are stored in files on the host operating system (the `user/disk*.img` files), and must be passed to `fsmaker` as an argument. Also, running the `./weenix` script with the `-n` option will create a brand new disk for you and fill it with a bunch of sample files and directories. Running `./weenix` without `-n` flag would update a pre-existing disk. To begin this assignment, you must run the script with the '-n' option at least once, otherwise you will not have a disk to work with.
 
 ## Milestone Checklist
-As always, you will have the opportunity to meet with your mentor and earn some extra credit on your Weenix grade if you are able to complete the following requirements by **Thursday, 04/17**:
 - [ ] You should demonstrate that files persist on disk, even after shutting down Weenix. To do so, you can run `echo hello > file.txt` (which creates a `file.txt` file with "hello" in it), `halt`, and then rerun Weenix with the same disk using `./weenix`. Running `ls` should list `file.txt`, and using `cat file.txt` should output "hello".
 - [ ] `s5fstest` and `vfstest` must pass multiple times and in any combination.
 - [ ] Before or after running the tests, command `halt` exits all shells and “Weenix has halted cleanly!” shows up.
