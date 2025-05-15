@@ -109,43 +109,11 @@ Run the following command from your home directory in the container: <br>
 
 ## Method 2: Connecting to Department Machines (Backup)
 
-For these methods to work, you must [set up remote access](https://cs.brown.edu/about/system/connecting/) with the Brown CS system.
-
-### FastX
-Follow this [guide](https://cs.brown.edu/about/system/connecting/fastx/) to develop remotely on department machines via a graphical interface. The advantages of this method is that you can edit your code using VSCode, run it, and debug it all on a department machine. We find that this method is the most straightforward to work with. However, the GUI can be slow at times, especially if you're working off-campus over VPN. 
-
-### VSCode SSH
-
-Another option is to use VSCode to connect to the department machines through `ssh`, more instructions of which can be found  at the bottom of this [page](https://cs.brown.edu/about/system/connecting/). Note that if developing Weenix (or any project that needs X11 Forwarding), the specific cluster that you are connecting to does not support X Forwarding. So while you are able to have your changes reflected on the department file system and edit it from your local machine, to run your code, **you must open a separate terminal window and SSH with X forwarding enabled into the department machines and run Weenix there. (`./weenix -n`)** 
-
-If the guide above does not work, we would recommend editing your configuration file. 
-Open the command palette by navigating to View > Command Palette and type Remote-SSH: Open Configuration File. Add the configuration below to the configuration file that exists in the `~/.ssh` directory.
-```
-Host BrownCS
-  HostName fastx-cluster.cs.brown.edu
-  User <cs_login>
-  ConnectTimeout 60
-```
-
 ### SSH
-#### Mac/Linux
+
 You can develop locally, but you will have to `ssh` through a terminal window locally to run your code (and transfer your code using `scp` or Github to department machines). You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh <tulanelogin>@itcsamaus1p01.tulane.edu -Y`. The `-Y` flag is case sensitive. In order to connect to this department machine, you must be connected to
 [Tulane's VPN](https://it.tulane.edu/virtual-private-network-vpn).
 
-#### Windows
-Follow this [guide](https://cs.brown.edu/about/system/connecting/ssh/windows/). We highly recommend you also setup pageant. If you are running Weenix, you will need to use the MobaXterm instructions on the guide in order to forward X windows. 
-
-### Fuse/SSHFS (For Mac)
-Follow this [guide](https://docs.google.com/document/d/1QMgbCEEKDnsVgMhX90ZmLSi68JsaU3lr3Oyt39zRWcI/edit#heading=h.gjdgxs) to mount the department filesystem, so that you can edit you files. You will however still need to ssh into the department machines to run your code.
-
-Note: Add the following to your ssh config file to improve the speed of X11 Forwarding
-```
-Host ssh.cs.brown.edu
-  HostName ssh.cs.brown.edu
-  User <cslogin>
-  ObscureKeystrokeTiming no
-  ForwardX11Trusted yes
-```
 ## Other Methods
 ⚠️ We have not tested these methods in a while, so we cannot guarantee they still work. We **strongly recommend** using the container instead, or developing remotely on the department machines if you encounter issues with the former setup.
 
