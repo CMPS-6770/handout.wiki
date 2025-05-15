@@ -11,7 +11,7 @@ To run our environment, there are three main components you need to configure on
 Depending on your computer's OS, you will need to follow different instructions. 
 
 ### Step 1: X11 Server
-*Shout out to the Brown CSCI 1680 Staff who wrote this [Container Setup guide](https://hackmd.io/@csci1680/container-setup), which helped a lot in writing this section of the guide.*
+*Shout out to Brown's CSCI 1680 Staff who wrote this [Container Setup guide](https://hackmd.io/@csci1680/container-setup), which helped a lot in writing this section of the guide.*
 
 #### MacOS
 1. Download and install [XQuartz](https://www.xquartz.org/). Run the installer, and allow the app to make changes when prompted. You may need to log out and log back in to your system to apply changes.
