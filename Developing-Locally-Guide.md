@@ -11,7 +11,7 @@ To run our environment, there are three main components you need to configure on
 Depending on your computer's OS, you will need to follow different instructions. 
 
 ### Step 1: X11 Server
-*Shout out to the CSCI 1680 Staff who wrote this [Container Setup guide](https://hackmd.io/@csci1680/container-setup), which helped a lot in writing this section of the guide.*
+*Shout out to the Brown CSCI 1680 Staff who wrote this [Container Setup guide](https://hackmd.io/@csci1680/container-setup), which helped a lot in writing this section of the guide.*
 
 #### MacOS
 1. Download and install [XQuartz](https://www.xquartz.org/). Run the installer, and allow the app to make changes when prompted. You may need to log out and log back in to your system to apply changes.
@@ -62,18 +62,18 @@ Whether you install Docker or Podman depends on your computer's architecture. On
 Install [Visual Studio Code](https://code.visualstudio.com/), then install the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers). 
 
 ### Step 4: Setting Up the Container
-1. Find the directory where you want to store your coursework, and [clone the `os-devcontainer` repository](https://github.com/brown-cs1690/os-devcontainer): <br> `git clone https://github.com/brown-cs1690/os-devcontainer`.
+1. Find the directory where you want to store your coursework, and [clone the `os-devcontainer` repository](https://github.com/CMPS-6770/os-devcontainer): <br> `git clone https://github.com/CMPS-6770/os-devcontainer`.
 2. Navigate to the directory you just cloned `cd os-devcontainer`. If on Windows, launch WSL with the `wsl` command.
 3. Run `cd container`, then `./build-container`. This command will build your Docker/Podman image, which may take a few minutes.
 4. `cd ..`, then `./run-container` should run the container.
 
-If you see something like `cs1670-user@localhost:~$`, you're good to go! You can now run any Linux commands from this command line. To exit the container, type `exit` or `Ctrl-D`.
+If you see something like `os-dev@localhost:~$`, you're good to go! You can now run any Linux commands from this command line. To exit the container, type `exit` or `Ctrl-D`.
 
 ### Using the Container
 You might have noticed a directory called home inside of `os-devcontainer`. This is where the container’s home directory is mounted to. That means any changes made in one will be reflected in the other.
 
 #### 1. Cloning the stencil for an assignment
-Whenever you clone an assignment, either clone it into `os-devcontainer/home`, or your home directory inside of the container (`/home/cs1670-user`).
+Whenever you clone an assignment, either clone it into `os-devcontainer/home`, or your home directory inside of the container (`/home/os-dev`).
 
 **Tip:** You can cache your GitHub credentials so you don’t have to enter them every time with the following command: <br>
 `git config --global credential.helper store`
@@ -96,7 +96,7 @@ A neat feature of the Dev Container extension in VS Code is that you can connect
     <img src="https://github.com/user-attachments/assets/4824f17e-2b8d-48ca-9e99-7fdd9c52ebf9" alt="vscode attach container step 2" width="49%">
 </div>
 
-4. Once it loads, hit File->Open Folder… and navigate to the assignment directory (e.g. `/home/cs1670-user/uthreads-mgyee`)
+4. Once it loads, hit File->Open Folder… and navigate to the assignment directory (e.g. `/home/os-dev/uthreads-amaus`)
 5. Start coding!
 
 **Tip:** If you are trying to use VS Code’s C/C++ extensions (autocomplete, syntax highlighting, etc.) and are seeing the following error: <br>
@@ -129,7 +129,8 @@ Host BrownCS
 
 ### SSH
 #### Mac/Linux
-Follow this [guide](https://cs.brown.edu/about/system/connecting/ssh/osx/). You can develop locally, but you will have to `ssh` through a terminal window locally to run your code (and transfer your code using `scp` or Github to department machines). You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh <cslogin>@ssh.cs.brown.edu -Y`. The `-Y` flag is case sensitive.
+You can develop locally, but you will have to `ssh` through a terminal window locally to run your code (and transfer your code using `scp` or Github to department machines). You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh <tulanelogin>@itcsamaus1p01.tulane.edu -Y`. The `-Y` flag is case sensitive. In order to connect to this department machine, you must be connected to
+[Tulane's VPN](https://it.tulane.edu/virtual-private-network-vpn).
 
 #### Windows
 Follow this [guide](https://cs.brown.edu/about/system/connecting/ssh/windows/). We highly recommend you also setup pageant. If you are running Weenix, you will need to use the MobaXterm instructions on the guide in order to forward X windows. 
