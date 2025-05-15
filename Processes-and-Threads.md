@@ -1,6 +1,6 @@
 # Processes and Threads
 
-The soft deadline for Procs is **Monday, February 10th**.
+The soft deadline for Procs is **Wednesday, June 4th**.
 
 ## 3.1 Introduction
 This assignment, “Procs”, provides the basic
@@ -204,7 +204,7 @@ See the [[Processes and Threads Help Guide]] for additional info and explanation
 - **I’m feeling overwhelmed by the codebase—where should I start?**
     - We recommend the following:
         - Read this entire handout!(!!)
-        - Read the help guide - find it on the [course assignments page](https://brown-cs1690.github.io/brown-cs167-s25/#/assignments)
+        - Read the [[Processes and Threads Help Guide]]
         - Check out all of the provided support code referenced by the handout - you don’t need to understand it deeply yet, but you’ll be using it a lot, and it will be hard to write any code of your own without a basic idea of what’s already done for you. Especially important are 
             - `kernel/include/mm/slab.h` 
             - `kernel/include/util/list.h`
