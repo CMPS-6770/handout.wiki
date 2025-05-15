@@ -7,7 +7,7 @@
 - As always, make sure to read through all of the documentation and resources we provide you. Even if you're strapped for time, this is a marathon -- not a sprint
 # Resources
 - [VM Handout](VM)
-- [VM Help Slides](https://docs.google.com/presentation/d/1lZe7ZiaGS-kZJWsZaRmWu08pJQX9qnszTFUXb6JaPmU/edit#slide=id.p1)
+- [VM Help Slides] - in development!
 - [Debugging Handout](Debugging)
 - [Files and Memory Wiki](Files-and-Memory-Wiki)
 # What is Virtual Memory (VM)?

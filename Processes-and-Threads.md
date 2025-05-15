@@ -181,7 +181,7 @@ After all the tests are executed, Weenix should remain sleeping forever—this w
 
 ## 3.10 Help Guide
 
-See the [[Processes and Threads Help Guide]] for additional info and explanations!
+See the [Processes and Threads Help Guide](Processes-and-Threads-Help-Guide) for additional info and explanations!
 
 
 ## 3.11 Frequently Asked Questions

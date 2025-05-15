@@ -1,9 +1,9 @@
 ### Theme Song: ...Ready For It? - Taylor Swift
 # Resources
-- [[Getting Started with Weenix]]
-- [[Processes and Threads]] handout
-- [Procs Help Slides](https://docs.google.com/presentation/d/1bp37Bdz5fcX6iifXqP3TmdUgLgDYQ_ydE8J4nirzG2Q/edit#slide=id.p1)
-- [[Debugging]] wiki page
+- [Getting Started with Weenix](Getting-Started-with-Weenix)
+- [Processes and Threads handout](Processes-and-Threads)
+- [Procs Help Slides] - In development!
+- [Debugging wiki page](Debugging)
 # What is Procs (Processes)?
 - A Process is an instance of a computer program. Processes contain various threads (one thread in the case of Weenix) as well as metadata: executable code (the program itself), the Process ID, the process state, virtual memory (stack, heap, text, data), register state, and references to children processes
 	- During this project, you will be concerned about how processes and threads work together to form the base of your operating system. Other details such as virtual memory, registers, files, etc. will be handled in later projects

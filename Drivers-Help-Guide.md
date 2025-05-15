@@ -1,8 +1,8 @@
 ### Theme Song: Shut Up and Drive - Rihanna
 # Resources
-- [Drivers Handout](https://github.com/brown-cs1690/handout/wiki/Drivers)
-- [Drivers Help Slides](https://docs.google.com/presentation/d/1egkm5OClmCep62dtIS40aSKna55BgmiZ8BKzSBUVEn4/edit#slide=id.p1)
-- [Debugging Handout](https://github.com/brown-cs1690/handout/wiki/Debugging)
+- [Drivers Handout](Drivers)
+- [Drivers Help Slides] - in development!
+- [Debugging Handout](Debugging)
 # What is Drivers?
 - Drivers are pieces of software that allow the operating system to communicate with hardware devices. For example, your computer has audio drivers, which might take high level OS commands and process them into low level hardware commands that your speakers can understand and execute.
 - For this project, you will be coding portions of the drivers for a TTY, SATA hard disk drive, and some special memory devices.
@@ -101,7 +101,7 @@ It will be helpful to refer to the following files:
 - Once you're ready to start testing your kshell, you can run the drivers tests in one of two ways
 	- Adding a `driverstest` command in your kshell that calls `driverstest_main()`
 	- Call `driverstest_main()` directly in `initproc_run()` as you did for `proctest_main()` during Procs
-- A list of cases to test for can be found on the [Drivers handout](https://github.com/brown-cs1690/handout/wiki/Drivers#46-testing)
+- A list of cases to test for can be found on the [Drivers handout](Drivers#46-testing)
 - Make sure all of your kshell commands work correctly and see if you can break it
 ## Adding KShell Commands
 If you want to add your own kshell commands it's important to know how to do so. Whenever you add a new kshell command you should modify these files: 
@@ -128,7 +128,7 @@ long kshell_green(kshell_t *ksh, size_t argc, char **argv) {
 
 The command should turn the text of your kshell to green when you use it! If you finish drivers early don't be afraid to look around the different kshell files and try adding your own functionality (though none of it will count for extra credit)
 # Debugging
-- As always, it may be helpful to use tools from the [debugging handout](https://github.com/brown-cs1690/handout/wiki/Debugging) such as GDB, debugging statements, KASSERTs, etc.
+- As always, it may be helpful to use tools from the [debugging handout](Debugging) such as GDB, debugging statements, KASSERTs, etc.
 - Comment out drivers tests systematically and see where it could be going wrong
 - It may be helpful to draw out what your line discipline buffer looks like as you're modifying it and compare that to the actual output (using GDB)
 # FAQs

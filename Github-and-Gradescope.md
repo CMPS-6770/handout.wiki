@@ -2,13 +2,13 @@
 
 * We will be using Github classroom to distribute assignments throughout the semester. You can find the link to create a stencil code repository in each project handout. Once you click on the link, the picture you should see something like:
 
-    > <img src="https://user-images.githubusercontent.com/28036225/105525075-8fb4fc80-5cae-11eb-8774-c628ee4d2acf.png" width="650"/>
+    > ![get_file_block image](figures/github-1.png)
 
 * After clicking “Accept this assignment”, Github will create a private repository unique to you!
-    > <img src="https://user-images.githubusercontent.com/28036225/105525185-b96e2380-5cae-11eb-9aed-60f166268907.png" width="650"/>
+    > ![get_file_block image](figures/github-2.png)
 
 * Click on the link highlighted in blue! This will bring you to your own repository with the stencil code imported. Once everything loads, you should be able to view your repository, like the image below. 
-    > <img src="https://user-images.githubusercontent.com/28036225/105525327-f2a69380-5cae-11eb-96b4-d3d3d7a542d3.png" width="650"/>
+    > ![get_file_block image](figures/github-3.png)
 
 * Click on the green “Code” button. This will pull up a module with some information on how to get the repository on your local computer from the online repository.
 
@@ -23,7 +23,7 @@ You will be handing in using your Github repository through Gradescope. Please m
 To submit an assignment, click on the assignment that you are submitting for.
 * Under “Submission Method”, please select Github. 
 * Under “Repository”, you can search for your repository by typing: 
-`brown-cs1690/<project name>-<your Github login>`
+`CMPS-6770-Summer-2025/<project name>-<your Github login>`
 * Under “Branch”, you can select any branch that you want to be graded. 
 
 Feel free to upload your assignment as many times as you like before the deadline.

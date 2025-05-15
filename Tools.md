@@ -48,4 +48,4 @@ not want to live without once you learn to use it.
 `gdb` is the most widely used debugger for C code, with support for
 kernel development using many virtual machines. There are many wonderful
 reasons to use `gdb` to debug Weenix in particular, so please read the
-[[appendix|Debugging]] on debugging for more information.
+[Debugging appendix](Debugging) on debugging for more information.

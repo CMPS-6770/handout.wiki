@@ -1,37 +1,16 @@
 # System V File System
 
-### For 167 students:
-> Accept the assignment [here](https://classroom.github.com/a/f4ihjnts)! 
->
-> The stencil for this assignment is a partially completed version of Weenix. It contains the completed Procs, Drivers, and VFS projects (in assembly). You do not need to modify anything in the `kernel/proc/` or `kernel/drivers/`. Similar to VFS, you will have to build and run the Weenix project in its entirety when running your S5FS.
->
-> To build Weenix: `make clean all` or `make all` (use `make clean all` if you've changed a header file)
-> 
-> To run Weenix:
-> 
-> Normally: `./weenix -n`
->
-> With GDB: `./weenix -d gdb`
->
-> For more info see: [Getting Started With Weenix](https://github.com/brown-cs1690/handout/wiki/Getting-Started-with-Weenix).
->
-> This project is due on **Wednesday, May 14th at 11:59 PM EDT**.
->
-> Note that for this assignment, you're provided a complete VFS implementation, so you do **NOT** need to do any additional error handling at the VFS level. If you feel that seeing the VFS source code would be useful for debugging, please make a private post on Ed.  If you get an assertion failure from running the stencil without having implemented anything, that is to be expected. 
->
-> The only functions that you are required to implement are the ones that appear when you run `make nyi`. 
-
-### For 169/267 students:
+### Logistics
 > Remember to turn the `S5FS` project on in `Config.mk` and `make clean` your project before you try to run your changes.
 >
 > Also, it's important that your VFS code checks for as many errors as possible so that the file systems it runs (like S5FS) don't have to check for the same error cases. Assert statements are still your best friends.
 >
-> The soft deadline for S5FS is **Monday, April 7th**. The only functions that you are required to implement are the ones that appear when you run `make nyi`.
+> The soft deadline for S5FS is **Wednesday, July 16th**. The only functions that you are required to implement are the ones that appear when you run `make nyi`.
 
 ## Additional Documentation
-**Please see the [System V File System Help Guide](https://github.com/brown-cs1690/handout/wiki/System-V-File-System-Help-Guide) for helpful tips and clarifications!**
+**Please see the [System V File System Help Guide](System-V-File-System-Help-Guide) for helpful tips and clarifications!**
 
-For additional wiki information, see the document [[Files and Memory Wiki]].
+For additional wiki information, see the document [Files and Memory Wiki](Files-and-Memory-Wiki).
 
 See the FAQ on Edstem (to be released).
 
@@ -77,10 +56,7 @@ Data blocks are where actual file contents are stored. They occur on disk after 
 
 The contents of the data blocks are obviously dependent on what file they are filled with (except for directories, which also use data blocks but have a special format described below) unless they are in the free block list. 
 
-<p align=center>
-[[figures/s5fs/free_block_list.svg]]
-<p align=center><sup>The free block list.</sup></p>
-</p>
+![free block list](./figures/s5fs/free_block_list.svg)
 
 Instead of a free list where each link only points to one more link, which would be wildly inefficient due to frequent seek delays, S5FS uses a list where each link in the list contains the numbers of many free blocks, the last of which points to the next link in the free list. The first segment of the free list is stored in the superblock, where up to `S5_NBLKS_PER_FNODE` blocks are stored. The last element of this array is a pointer to a block containing `S5_NBLKS_PER_FNODE` more free blocks, the last of which is a pointer to a block with more free pointers, and so on. The last free block in the list has a `-1` in the last position to indicate there are no more free blocks. After the second-to-last free block in the superblock’s array is used, the next set of free blocks should be copied out of the next block, and then the block they were just copied from can be returned as the next free block.
 

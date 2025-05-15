@@ -1,3 +1,8 @@
+
+## About
+
+This mthreads assignment is not one of our assignments! I have left it up for the enterprising professional, for those who can not get enough systems programming, for those who loved uthreads and wish there were more like it, but with more challenge! If this is you, this lagniappe assignment is right up your alley. That said, implement Weenix first and then back to this! Weenix is priority #1!
+
 Introduction
 ============
 
@@ -12,7 +17,7 @@ support user-level threads running *in parallel* on many processors!
 
 Another way of thinking about mthreads is that it's as if one were implementing threads in the kernel, in a system with multiple processors. Since we're doing all this as user code, we represent processors as POSIX threads (pthreads) and implement spin locks as POSIX mutexes. We represent interrupts using signals — masking interrupts then becomes masking signals.
 
-Download the stencil [here](https://classroom.github.com/a/cDkDYT-v).
+Download the stencil [here](https://classroom.github.com/a/p4iZQaTg).
 
 If this is your first time installing a Github Classroom assignment, or you need a refresher, please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. This will walk you through how to get setup with Git and install an assignment. 
 
@@ -257,7 +262,7 @@ confused in multithreaded programs, and may have trouble printing stack
 traces. If that happens, don't worry; it doesn't mean your code is
 broken. Also, since *uthreads* is built as a library, `gdb` won't find
 the symbols in it right away, so tell it to wait for the "future shared
-library to load". See the [Debugging Guide](https://github.com/brown-cs1690/handout/wiki/Debugging#debugging-multiple-threads) for a list of commands to use in gdb when debugging multithreaded programs.
+library to load". See the [Debugging Guide](Debugging#debugging-multiple-threads) for a list of commands to use in gdb when debugging multithreaded programs.
 
 Test Code
 ---------
@@ -290,4 +295,4 @@ Handing In
 
 To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. 
 Remember to include a README that briefly describes any important design decisions you made and mentions known bugs!
-You can use the `cs1670_reformat` script (`./cs1670_reformat *.c *.h`) to improve the format of your code, but you will not be graded on whether or not you have run the script.
+You can use the `cmps6770_reformat` script (`./cmps6770_reformat *.c *.h`) to improve the format of your code, but you will not be graded on whether or not you have run the script.
