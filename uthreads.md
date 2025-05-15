@@ -332,15 +332,14 @@ such a situation you will need to use `gdb` to debug your program. -->
 Handing In
 ==========
 
-To hand in your project please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. 
+To hand in your project please refer to the [Github and Gradescope guide](Github-and-Gradescope) 
 Remember to include a README that briefly describes any important design decisions you made and mentions known bugs! You can use the `cmps6770_reformat` script to improve the format of your code, but you will not be graded on style (`./cmps6770_reformat *.c *.h`). If you get the following error: `-bash: ./cmps6770_reformat: /bin/bash^M: bad interpreter: No such file or directory`, running `dos2unix cmps6770_reformat` should resolve it.
 
 Grading
 =======
 
-Your grade for this project will be composed of two main components: **Functionality** and **Interactive Grading**.
 
-1. **Functionality (70%):** This portion of your grade is graded manually, with the help of results from the autograder. There are no hidden tests: we only run `test.c`, `premptive_test.c`, and `non_preemptive_test.c` in the autograder. Note that you will not see point values assigned to the tests in Gradescope. We have not yet decided the point values for each test, but our suggestion is to focus on basic functionality (`test.c`) before moving on to the more comprehensive tests.
-1. **Interactive Grading (30%):** This component of your score focuses on your code and your understanding of the project conceptually. You will meet one-on-one with your mentor to discuss your project in detail. During this session, your mentor will ask you to navigate to certain parts of the codebase, explain your implementation, and articulate your rationale behind certain design choices. This is an opportunity for you to demonstrate your understanding of the project beyond the autograder component and receive feedback on your implementation.
+This assignment will be graded using an autograder on gradescope. There are no hidden tests: we only run `test.c`, `premptive_test.c`, and `non_preemptive_test.c` in the autograder.
+
 
 
