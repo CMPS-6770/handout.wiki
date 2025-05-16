@@ -9,11 +9,20 @@ using your package instead of, say, *pthreads*.
 
 Download the stencil [here](https://classroom.github.com/a/yOW3DXv5).
 
-If this is your first time installing a Github Classroom assignment, or you need a refresher, please refer to the [[Github and Gradescope guide|Github-and-Gradescope]]. This will walk you through how to get setup with Git and install an assignment. 
+If this is your first time installing a Github Classroom assignment, or you 
+need a refresher, please refer to the 
+[Github and Gradescope guide](Github-and-Gradescope). This will walk you 
+through how to get setup with Git and install an assignment. 
 
-Once the assignment is installed, ensure you are working in a Linux environment with the proper libraries installed.  Please see the [[Developing Locally Guide|Developing Locally Guide]] for more details. 
+Once the assignment is installed, ensure you are working in a Linux environment 
+with the proper libraries installed.  Please see the 
+[Developing Locally Guide](Developing-Locally-Guide) for more details. 
 
-Be sure to make commits frequently so you won’t lose your work! This project is due on **May 28th at 11:59 PM ET**. 
+Be sure to make commits frequently so you won’t lose your work! This project is 
+due on **May 28th at 11:59 PM ET**. 
+
+Finally, use our Q&A platform on
+[EdStem](https://edstem.org).
 
 Background
 ==========
@@ -169,15 +178,11 @@ to `uthread_join()` is made. Happily, since you are writing the scheduling mecha
 `uthread_cond_wait()` will not return randomly (as it might with
 *pthreads*).
 
-If you need a refresher on
-these subjects, feel free to consult the [CS033 slides on pthreads](https://cs0330-fall2022.github.io/lecture/31Threads1.pdf).
+If you need a refresher on these subjects, please to consult the
+[readings and videos on threads](https://tulane.instructure.com/courses/2295369/pages/1-dot-7-threads).
 
-| ![Life cycle of a uthread](https://github.com/brown-cs1690/handout/assets/40314253/2143f1e8-007f-436a-ae33-bf4af1e6fffc.png) | 
-|:--:| 
-| Figure 1: Life cycle of a *uthread* |
-<!-- <p align="center">
-  <img src="https://user-images.githubusercontent.com/44309688/105413931-cc2c1e00-5c04-11eb-98ed-1841fa8fa777.png" alt="Life cycle of a uthread" height="400" />
-</p> -->
+| ![get_file_block image](figures/life_cycle_threads.png) | Figure 1:
+Life cycle of a _uthread_ |
 
 Assumptions
 -----------
@@ -272,12 +277,12 @@ the symbols in it right away, so tell it to wait for the "future shared
 library to load". Note that gdb will not be able to differentiate between the 
 different uthreads. If you need a refresher on gdb, we have put together a short section that you can find [here](https://github.com/brown-cs1690/handout/wiki/Debugging#prerequisites). 
 
-**If you are using an M1-M4 Mac**, you'll need to run `gdb` a bit differently:
+**If you are using an M1-M4 Mac** (although we recommend you work on our departmental server for this assignment), you'll need to run `gdb` a bit differently:
 - To run `gdb` on the `test` program, use `gdb-multiarch -ix test.gdb`.
 - Once you are in `gdb`, use `rt` instead of `run` to run the program.
 - You can use `gdb` normally otherwise.
 
-Also, there's an additional tool you can utilize that was created by a former CS1670 student, Alex Mazansky, which you can find [here](https://github.com/amazansky/cs1690_gdbinit). For this assignment, the tool allows you to visualize the states of the different threads and other functionality that you may find helpful. Instructions for using the tool are on the repository in the README.
+Also, there's an additional tool you can utilize that was created by a former Brown CS1670 student, Alex Mazansky, which you can find [here](https://github.com/amazansky/cs1690_gdbinit). For this assignment, the tool allows you to visualize the states of the different threads and other functionality that you may find helpful. Instructions for using the tool are on the repository in the README.
 
 <!--Here's a great little guide on how to use GDB to debug multi-threaded programs: [https://www.cs.swarthmore.edu/~newhall/unixhelp/gdb_pthreads.php](https://www.cs.swarthmore.edu/~newhall/unixhelp/gdb_pthreads.php)-->
 
@@ -297,6 +302,12 @@ thread 10 times. Next, each thread will exit and be joined.
 
 We also provide two other test files, `premptive_test.c` and `non_preemptive_test.c` (run `./preemptive_test <test number>` and `./non_preemptive_test <test number>` from the directory your *uthreads* library is in). These tests are more comprehensive, so we'd suggest using these to test your implementation beyond `./test`. Note that these tests might exit cleanly even if your implementation fails. Therefore, you should carefully check the output for errors after running the test.
 
+`non_preemptive_test` has 11 tests (0-10).
+
+Test 8, "thread bomb" is not working and can not be run (its option is commented
+out, see the source, function `mainthread()`)
+
+Likewise, `preemptive_test` has 7 tests (0-6), all of which work.
 In addition, You might find it helpful to write your own tests as you are writing code for this assignment. Feel free to add those tests to the `test.c` file!
 
 **Here is the expected output from `./test`:**
