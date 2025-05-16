@@ -18,14 +18,13 @@ You can now open the folder in your favorite text editor and start coding!
 
 # Handing In
 
-You will be handing in using your Github repository through Gradescope. Please make sure you have signed in to Gradescope with your Brown account, or we may not be able to match your grades up with you at the end of semester. Gradescope now has anonymous grading built in, so there is no need to use a separate anonymous Gradescope account. You should be automatically added to Gradescope if you are registered or have the course in your cart. Please post on Ed or email the HTAs (cs1670headtas@lists.brown.edu) if you can't find the course. 
-
-To submit an assignment, click on the assignment that you are submitting for.
-* Under “Submission Method”, please select Github. 
-* Under “Repository”, you can search for your repository by typing: 
-`CMPS-6770-Summer-2025/<project name>-<your Github login>`
-* Under “Branch”, you can select any branch that you want to be graded. 
+For the [uthreads assignment](uthreads), you will be handing in through 
+Gradescope which will run automatic tests on your code (the same tests you
+have been using during development).
 
 Feel free to upload your assignment as many times as you like before the deadline.
 
 Make sure to test your code in a Linux environment before submitting! Please see our guide for developing locally on the options for setup. <!--You can setup a VM (following in the [[Vagrant Guide]]), or clone the repository and work over [SSH](https://cs.brown.edu/about/system/connecting/ssh/) or [FastX](https://cs.brown.edu/about/system/connecting/fastx/) on the department machines.-->
+
+For the Weenix Assignments, you will handin by pushing your implementation to 
+GitHub.
