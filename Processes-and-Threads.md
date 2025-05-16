@@ -175,7 +175,7 @@ After all the tests are executed, Weenix should remain sleeping forever—this w
 
     - [ ] Threads can be marked as canceled, which causes them to exit as soon as they are made runnable again. This is what happens when `proc_kill` is called on a process – make sure your implementation is consistent with this behavior.
     - [ ] After adding a call to `proctest_main` in `initproc_run` (and not adding any additional tests), all 5 tests should pass, and Weenix should be able to halt cleanly. 
-        * Before implementing Drivers, halting cleanly will just result in a black screen. Make sure you do not have any panic in your Weenix console.
+        - [ ] Before implementing Drivers, halting cleanly will just result in a black screen. Make sure you do not have any panic in your Weenix console.
     - [ ] Calling `proc_kill_all` should make Weenix halt cleanly, despite having sleeping threads. 
     - [ ] For this, you need to implement: `proc_kill`, `proc_kill_all`, `kthread_cancel`, `sched_cancel`, `sched_cancellable_sleep_on`.
 
