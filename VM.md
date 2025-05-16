@@ -26,7 +26,10 @@ there are several Weenix- and OS-specific debugging tools and techniques
 in the [Debugging appendix](Debugging) which will be _extremely_ useful if you have not
 been using them so far.
 
-For additional wiki information, also see the [[Files and Memory Wiki]]. 
+For additional wiki information, also see the [Files and Memory Wiki](Files-and-Memory-Wiki).
+
+The hard deadline for VM is **Wednesday, August 6th**. The deadline to attend
+your final OS demonstration is **Friday, August 8th**.
 
 ## Virtual Memory Maps
 
