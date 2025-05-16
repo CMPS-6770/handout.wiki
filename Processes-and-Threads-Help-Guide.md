@@ -36,7 +36,7 @@ In `kthread.h`, you'll notice that there are six `kthread_state_t`s: `KT_NO_STAT
 - A thread may be waiting on a sleep queue, such as waiting for a mutex or waiting for a child process to exit
 	- A thread that is not currently running must be on some queue
 - *Threads* are scheduled, not *processes* 
-- It will be helpful to view the [life cycle of threads/processes diagram on the Procs handout](https://github.com/brown-cs1690/handout/wiki/Processes-and-Threads#:~:text=Here%20is%20a%20diagram%20of%20the%20life%20cycle%20of%20threads/processes%20in%20Weenix%3A)
+- It will be helpful to view the [life cycle of threads/processes diagram on the Procs handout](Processes-and-Threads#34-processes-and-threads)
 ## Mutexes (`kmutex_t`)
 - Contains the queue of threads that are waiting to obtain the mutex and a reference to the current holder of the mutex. Although you will not have to implement mutexes as part of Procs, it is crucial that you understand how mutexes work in conjunction with processes and threads.
 ## Lists (`list_t/link_list_t`)
@@ -81,7 +81,7 @@ Here are some things you might want to test:
 - Cleaning up of child processes. 
 - Cancellation of processes.
 - Waiting on child processes.
-- [Refer to the list of cases on the Procs handout](https://github.com/brown-cs1690/handout/wiki/Processes-and-Threads#38-testing)
+- [Refer to the list of cases on the Procs handout](Processes-and-Threads#38-testing)
 We want to **highly emphasize** the importance of testing these cases and other cases you can think of. Future projects continue building on each other (especially building on Procs). You may find bugs with Procs in the next project, or you may not even encounter the bugs until VM. 
 ## Running Tests
 In order to run your tests, you will have to call `proctest_main()` (`proctest.c`) in `initproc_run()` (`kmain.c)`. You should be able to follow `test_termination()` to create tests of your own. 
@@ -89,7 +89,7 @@ In order to run your tests, you will have to call `proctest_main()` (`proctest.c
 - We've provided `proc_info()` in `proc.c` as a means to print process metadata to the terminal. 
 - We've also provided `proc_list_info()` in `proc.c` as a means to print metadata regarding a processes' children.
 - Use the `dbg` macro to print any information to the terminal. For this assignment, you will want to use `DBG_PROC`, i.e. `dbg(DBG_PROC, "Process %d exited", curpoc->p_pid)`
-	- For more guidance on this, please refer to the [Debugging handout](https://github.com/brown-cs1690/handout/wiki/Debugging#printing)
+	- For more guidance on this, please refer to the [Debugging handout](Debugging#printing)
 
 # FAQs
 - What should I see in the QEMU window after finishing Procs?
@@ -105,4 +105,4 @@ In order to run your tests, you will have to call `proctest_main()` (`proctest.c
 # Getting Started
 - Read. Read through all of the documentation we give you. It will save you _a lot_ of time if you spend some time reading through things and understanding how Procs works. You won't get a 100% understanding on your first read, but it's good to have some baseline understanding of what you're implementing
 	- Start with reading through the header files, `proc.h`, `kthread.h`, `sched.h`, `kmutex.h`, `slab.h` and `list.h`
-- You may find this to be overwhelming. Weenix may be a codebase that's bigger than what you're used to working with. However, you'll spend enough time going through it that it'll become easier to navigate. Projects are organized in their own folders to make it even easier. As long as you spend some time reading through everything first, understanding how it works conceptually, and *process* the information, you'll be okay! Don't be afraid to ask your mentor TA any questions you have or to ask on Edstem. We know you can get through this :)
+- You may find this to be overwhelming. Weenix may be a codebase that's bigger than what you're used to working with. However, you'll spend enough time going through it that it'll become easier to navigate. Projects are organized in their own folders to make it even easier. As long as you spend some time reading through everything first, understanding how it works conceptually, and *process* the information, you'll be okay! Don't be afraid to ask your instructor team any questions or post on Edstem. We know you can get through this :)
