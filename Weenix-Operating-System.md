@@ -17,20 +17,9 @@ Weenix operating system and those interested in contributing to it. Part
 1 is an introduction to Weenix, including the basics of setting up your
 development environment and using the build system, and running the OS in a
 virtual machine. Part 2 contains five chapters, each of which specify an
-assignment. In the operating systems course taught at Brown, students
-have a choice between doing either:
+assignment.
 
--   All five assignments.
-
--   A separate threads library assignment followed by two of the Weenix
-    assignments ([[Virtual File System|Virtual File System]] and [[System V File System|System V File System]]).
-
-Students pursuing the former option are assigned a mentor from the
-course staff who will be a source of clarification or hints if the
-student wishes. The latter option is provided to allow students who are
-not interested in a career in operating systems development to learn the
-basics of operating systems without spending the better part of their
-semester hacking the Weenix kernel. Each assignment chapter begins with
+Each assignment chapter begins with
 an overview of the assignment, then describes the expected
 implementation in more detail, and ends with tips for testing. Part 3
 describes the inner workings of some key parts of the kernel not
@@ -44,7 +33,7 @@ How to Read This Book
 
 We expect that there are at least two groups of people who will want to
 read this book. If you are someone who wants to see Weenix run *right
-now*, jump ahead to [[Getting Started with Weenix]]. 
+now*, jump ahead to [Getting Started with Weenix](Getting-Started-with-Weenix). 
 Everyone else should begin by reading this and then can
 read the assignments, manual, and appendices in whatever order they
 please. However, if you plan to do the assignments, we recommend that
