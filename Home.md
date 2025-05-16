@@ -12,7 +12,7 @@ Welcome to the handout wiki!
 * [Project Management](Project-Management)
 * [Getting Started with Weenix](Getting-Started-with-Weenix)
 
-### Assignments
+### Weenix Assignments
 1.  [Processes and Threads](Processes-and-Threads) ([Processes and Threads Help Guide](Processes-and-Threads-Help-Guide))
 2.  [Drivers](Drivers) ([Drivers Help Guide](Drivers-Help-Guide))
 3.  [Virtual File System](Virtual-File-System) ([Virtual File System Help Guide](Virtual-File-System-Help-Guide))

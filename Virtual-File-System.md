@@ -13,9 +13,7 @@ The hard deadline is **Wednesday, July 2nd**.
 ## Additional Documentation
 **Please see the [Virtual File System Help Guide](Virtual-File-System-Help-Guide) for helpful tips and clarifications!**
 
-For additional wiki information, see the document [[Files and Memory Wiki]].
-
-See the FAQ on Edstem (to be released).
+For additional wiki information, see the document [Files and Memory Wiki](Files-and-Memory-Wiki).
 
 ## 5.1 VFS Introduction
 The virtual file system, known as the “VFS” provides a common interface between the operating system kernel and the various file systems. The VFS interface allows one to add many different types of file systems to one’s kernel and access them through the same UNIX-style interface. For instance, here are three examples of writing to a “file”:
