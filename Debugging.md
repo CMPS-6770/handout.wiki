@@ -124,6 +124,7 @@ list of frequently used commands [here](files/gdb-refcard.pdf).
 
 We have also compiled the most frequently used commands here: 
 - `r`: After running `gdb <executable>`, to run the program you use `r`. If there are arguments to the program, they would be added like so: `r <args>`. 
+    - In order to run Weenix under gdb, you must use the following command: `./weenix -n -d gdb`. 
 
 - `b [function name / filename:line number]`: Sets a breakpoint to stop execution at a specified line or function name. You can then step through execution using `s` and `n`. To resume program execution to the next breakpoint or to program termination, you can use `c`. 
 
@@ -140,8 +141,6 @@ If you don't want to stop execution at a particular point in the program because
 - `frame <stack id>` or `f <stack id>`: Switches into a particular stack frame, the `<stack id>` argument will be what is printed on the left side of the stack trace from `bt` in increasing order. 
 
 Once you have stopped execution at a point in time and want to examine the state more closely, you can print variables and addresses using `p <whatever you would like to print>`. 
-
-In order to run Weenix under gdb, you must use the following command: `./weenix -n -d gdb`. 
 
 -   Compiling with symbols.
 
@@ -194,19 +193,13 @@ Note that `printf()` is one of them, so you might want to use `gdb` to
 debug instead of printing out messages to tell you when certain events
 happen.
 
-### Debugging Ref Counts [only for CS1670]
+### Debugging Ref Counts
 
 During VFS, you'll likely come across ref counting errors, where
 either objects have too many references (and can never be cleaned up) or
 too few references (and are cleaned up too early, and their memory refers
 to junk). It's helpful to be able to assert pre and post-conditions about
 ref counts in certain functions that have tricky ref counting logic.
-
-To this end, we've provided two macros, `REF_CONTRACT_INIT` and `REF_CONTRACT_FINI(delta)`.
-The former records (say, to some local variable `x`) the total number of ref counts the
-current thread has made, and the latter checks the the current number of ref counts
-made by the thread is `x + delta`. You can use these at the start and end of functions
-to assert that ref counts are changing in the way that you expect them to.
 
 <!--### Using the Weenix `gdb` Scripts
 
