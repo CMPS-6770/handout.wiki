@@ -13,8 +13,6 @@ The soft deadline for S5FS is **Wednesday, July 16th**. The only functions that 
 
 For additional wiki information, see the document [Files and Memory Wiki](Files-and-Memory-Wiki).
 
-See the FAQ on Edstem (to be released).
-
 ## Introduction
 The System V File System, or “S5FS", is a file system based on the original Unix file system. Although it lacks some of the complex features of a modern file system, Weenix uses it because it provides an excellent introduction to the issues involved in writing an on-disk file system.
 
