@@ -196,7 +196,7 @@ See the [Processes and Threads Help Guide](Processes-and-Threads-Help-Guide) for
     - Until you start Drivers, halting cleanly will just result in a black screen (unless there is output from your tests in `initproc_run()`) and sleeping forever.
 
 - **How should I debug my implementation?**
-    - See the [[Debugging]] page for lots of info on various strategies for debugging in Weenix!
+    - See the [Debugging](Debugging) page for lots of info on various strategies for debugging in Weenix!
 
 - **Which process is PID 0? PID 1?**
     - The idle process (which waits in a loop to perform context switches between other threads) has PID 0. The init process (which performs some setup and then waits in a loop to collect orphaned processes) has PID 1.
