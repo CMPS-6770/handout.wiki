@@ -111,8 +111,25 @@ Run the following command from your home directory in the container: <br>
 
 ### SSH
 
-You can develop locally, but you will have to `ssh` through a terminal window locally to run your code (and transfer your code using `scp` or Github to department machines). You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). To do so, you can run `ssh <tulanelogin>@itcsamaus1p01.tulane.edu -Y`. The `-Y` flag is case sensitive. In order to connect to this department machine, you must be connected to
+You can develop locally, but you will have to `ssh` through a terminal window locally to run your code (and transfer your code using `scp` or Github to department machines). You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). This will require that you have an X11 server installed on your local machine. (See [Step 1 X11 Server](Developing-Locally-Guide#step-1-x11-server) and install one for your machine). Then, in order to have ssh forward the Weenix window, you will need to ssh into the server using the `-Y` flag. e.g. `ssh -Y <tulanelogin>@itcsamaus1p01.tulane.edu`. The `-Y` flag is case sensitive. 
+
+Don't forget, in order to connect to this department machine, you must be connected to
 [Tulane's VPN](https://it.tulane.edu/virtual-private-network-vpn).
+
+To run Weenix and see it on your local machine, you will need to have two terminals ssh'd into our server, one to run Weenix, and a second to run `vncviewer` which will forward the graphics.
+
+In the first terminal, you will `make` and run weenix `./weenix -n`.
+
+![weenix vncport](./figures/weenix-vncport.png)
+
+In the second terminal, you will run `vncviewer localhost:[vncportnum]`
+
+![vnc viewr](./figures/vncviewer.png)
+
+This will open up a window on your local machine to view your running Weenix.
+
+Note: You won't have a Weenix window to display until you implement enough of 
+the Procs assignment so that Weenix does not panic.
 
 ## Other Methods
 ⚠️ We have not tested these methods in a while, so we cannot guarantee they still work. We **strongly recommend** using the container instead, or developing remotely on the department machines if you encounter issues with the former setup.
