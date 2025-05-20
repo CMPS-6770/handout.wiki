@@ -7,7 +7,8 @@ Turn on the `VFS` project in your `Config.mk` file and make clean your project b
 
 It would be a great idea to ensure that you've caught as many bugs as possible in your Drivers and Procs code before starting this so they don't give you any problems. Remember to edit some of your **Procs** code as part of what you need to do in this project!
 
-The hard deadline is **Wednesday, July 2nd**.
+The soft deadline is **Wednesday, July 2nd**. The hard deadline is 
+**Wednesday July 16th**.
 
 
 ## Additional Documentation
