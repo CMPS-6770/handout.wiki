@@ -15,8 +15,8 @@ need a refresher, please refer to the
 through how to get setup with Git and install an assignment. 
 
 Once the assignment is installed, ensure you are working in a Linux environment 
-with the proper libraries installed.  Please see the 
-[Developing Locally Guide](Developing-Locally-Guide) for more details. 
+with the proper libraries installed. We recommend using our departmental
+development server for this assignment.
 
 Be sure to make commits frequently so you won’t lose your work! This project is 
 due on **May 28th at 11:59 PM ET**. 
