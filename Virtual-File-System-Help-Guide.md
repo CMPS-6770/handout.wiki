@@ -1,8 +1,8 @@
 # Resources
 - [VFS Handout](Virtual-File-System)
-- [VFS Help Slides] - in development!
 - [Debugging Handout](Debugging)
 - [Files and Memory Wiki](Files-and-Memory-Wiki)
+- [EdStem](https://edstem.org/us/dashboard)
 # What is Virtual File System (VFS)?
 - VFS is an interface (API) between high-level kernel and various possible filesystems (e.g. ramfs, s5fs, procfs, ext4, zfs, ntfs)
 	- You'll be using ramfs as your filesystem for VFS, but you'll be writing a filesystem during S5FS that will replace ramfs

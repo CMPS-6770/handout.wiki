@@ -7,9 +7,9 @@
 - As always, make sure to read through all of the documentation and resources we provide you. Even if you're strapped for time, this is a marathon -- not a sprint
 # Resources
 - [VM Handout](VM)
-- [VM Help Slides] - in development!
 - [Debugging Handout](Debugging)
 - [Files and Memory Wiki](Files-and-Memory-Wiki)
+- [EdStem](https://edstem.org/us/dashboard)
 # What is Virtual Memory (VM)?
 - Virtual Memory is a memory management technique that provides each process with its own "virtual" address space. Each virtual address points to somewhere in main memory where the data is stored.
    - Pros
