@@ -96,7 +96,7 @@ A neat feature of the Dev Container extension in VS Code is that you can connect
     <img src="https://github.com/user-attachments/assets/4824f17e-2b8d-48ca-9e99-7fdd9c52ebf9" alt="vscode attach container step 2" width="49%">
 </div>
 
-4. Once it loads, hit File->Open Folder… and navigate to the assignment directory (e.g. `/home/os-dev/uthreads-amaus`)
+4. Once it loads, hit File->Open Folder… and navigate to the assignment directory (e.g. `/home/cmps6770-user/weenix-amaus`)
 5. Start coding!
 
 **Tip:** If you are trying to use VS Code’s C/C++ extensions (autocomplete, syntax highlighting, etc.) and are seeing the following error: <br>
