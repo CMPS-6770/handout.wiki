@@ -67,13 +67,13 @@ Install [Visual Studio Code](https://code.visualstudio.com/), then install the [
 3. Run `cd container`, then `./build-container`. This command will build your Docker/Podman image, which may take a few minutes.
 4. `cd ..`, then `./run-container` should run the container.
 
-If you see something like `os-dev@localhost:~$`, you're good to go! You can now run any Linux commands from this command line. To exit the container, type `exit` or `Ctrl-D`.
+If you see something like `cmps6770-user@docker-desktop:~$`, you're good to go! You can now run any Linux commands from this command line. To exit the container, type `exit` or `Ctrl-D`.
 
 ### Using the Container
 You might have noticed a directory called home inside of `os-devcontainer`. This is where the container’s home directory is mounted to. That means any changes made in one will be reflected in the other.
 
 #### 1. Cloning the stencil for an assignment
-Whenever you clone an assignment, either clone it into `os-devcontainer/home`, or your home directory inside of the container (`/home/os-dev`).
+Whenever you clone an assignment, either clone it into `os-devcontainer/home`, or your home directory inside of the container (`/home/cmps6770-user`).
 
 **Tip:** You can cache your GitHub credentials so you don’t have to enter them every time with the following command: <br>
 `git config --global credential.helper store`
