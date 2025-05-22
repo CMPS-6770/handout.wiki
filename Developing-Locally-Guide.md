@@ -131,6 +131,17 @@ This will open up a window on your local machine to view your running Weenix.
 Note: You won't have a Weenix window to display until you implement enough of 
 the Procs assignment so that Weenix does not panic.
 
+#### VSCode SSH and Weenix
+
+You can use VSCode to connect to our departmental server through `ssh`. See
+the Our Development Server page in Module 0 of canvas.
+
+Note that while you can directly edit the files through VSCode, you will not
+be able to run Weenix through the VSCode terminal due to the need for X
+forwarding. **You must open a separate terminal window and SSH with X forwarding
+enabled into our departmental server (using the `-Y` flag for SSH). You can
+then run Weenix through that terminal (`./weenix -n`).**
+
 ## Other Methods
 ⚠️ We have not tested these methods in a while, so we cannot guarantee they still work. We **strongly recommend** using the container instead, or developing remotely on the department machines if you encounter issues with the former setup.
 
