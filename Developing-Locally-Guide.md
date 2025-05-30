@@ -116,6 +116,17 @@ You can develop locally, but you will have to `ssh` through a terminal window lo
 Don't forget, in order to connect to this department machine, you must be connected to
 [Tulane's VPN](https://it.tulane.edu/virtual-private-network-vpn).
 
+#### Server config
+Once connected to the server, before running weenix, you need to update your PATH variable to point to the location of a critical piece of software (qemu).
+
+Add the following line to the end of your `~/.bashrc` file:
+
+`export PATH=$PATH:/usr/libexec`
+
+Then exit and log back into the server. Now you are all set to run Weenix.
+
+#### Running Weenix
+
 To run Weenix and see it on your local machine, you will need to have two terminals ssh'd into our server, one to run Weenix, and a second to run `vncviewer` which will forward the graphics.
 
 In the first terminal, you will `make` and run weenix `./weenix -n`.
