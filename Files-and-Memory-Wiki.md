@@ -101,7 +101,7 @@ Here is an example call stack when `s5fs_get_file_block` is called:
 
 ![get_file_block image](figures/get_file_block.jpg)
 
-## VM (1690/2670 only)
+## VM
 
 ### Vmareas and Memory Objects
 
