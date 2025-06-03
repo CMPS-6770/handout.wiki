@@ -10,8 +10,7 @@
 		- In `ramfs.c`, look at the `ramfs_dir_vops` and `ramfs_file_vops`. You're not required to know how these work, but it would be helpful to look through `ramfs.c` because you will be writing similar functionality for S5FS and the ramfs functions are called when you use a vnode's operation ("vnops")
 - It partially defines operations like `open()`, `close()`, `read()`, `write()`, `mkdir()`, `mknod()`, etc., which call upon the underlying functions such as `do_open()`, and `do_read()`
 	- You will be writing these syscalls in VM, which in the process ultimately calls upon the `do` methods that you write in VFS
-## Note for 1670 Students
-These help guides are oriented for students completing the lab, so some steps may not be applicable to you (such as modifying `proc.c`)
+
 # Data Structures
 ## Vnodes (`vnode_t`)
 - Can represent files, directories, links, block devices, and character devices. Depending on what it represents, the vnode operations and the associated routines may vary (`vn_ops`). These operations manipuate the data the vnode represents (reading, writing, etc.)
@@ -29,7 +28,7 @@ These help guides are oriented for students completing the lab, so some steps ma
 ## File System (`fs_t`)
 - Represents the filesystem itself
 - Includes info like the root vnode of the filesystem ("/"), FS ops (like reading vnodes, i.e. initializing a vnode from the underlying filesystem)
-- Only one mounted filesystem is required - and the mounting is hard-coded (don't need to worry about it). For more information about mounting, refer to the [VFS Handout](https://github.com/brown-cs1690/handout/wiki/Virtual-File-System#mounting)
+- Only one mounted filesystem is required - and the mounting is hard-coded (don't need to worry about it). For more information about mounting, refer to the [VFS Handout](Virtual-File-System#mounting)
 ### Memory Management and Locking
 - **Make sure to lock the vnode if you're using its `vn_ops` or modifying a vnode's field** -- `vlock()`, `vunlock()`,`vlock_in_order()`, and `vunlock_in_order()` will be essential for managing vnode locks
 	- These functions actually lock and unlock the underlying memory object for a vnode to protect access to the memory object's page frames when an operation blocks (when interacting with the disk). This will make more sense in later projects!
