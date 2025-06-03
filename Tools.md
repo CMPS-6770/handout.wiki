@@ -22,7 +22,7 @@ we won’t recommend a particular code editor here, but we do recommend
 that you find a “serious” text editor with some built-in niceness to
 work in while you code. These include Vim and Emacs
 (which typically run at the command line and can run commands without
-leaving the editor), VSCode, and CLion. (Many TAs have used VSCode in the past and can offer tips and suggestions for how to navigate the Weenix codebase, please reach out to your mentor if you would like any pointers on how to use VSCode most effectively.)
+leaving the editor), VSCode, and CLion. (We have used VSCode in the past and can offer tips and suggestions for how to navigate the Weenix codebase, please come visit our office hours if you would like any pointers on how to use VSCode most effectively.)
 
 ### Integration with `cscope`
 

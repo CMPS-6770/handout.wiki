@@ -62,21 +62,7 @@ Note that you do not have to handle mounting a file system on top of an existing
 If mounting is implemented then the vnode’s structure contains a field `vn_mount` which points either to the vnode itself or to the root vnode of a file system mounted at this vnode. If the reference count of a vnode were incremented due to this self-reference then the vnode would never be cleaned up because its reference count would always be at least 1 greater than the number of cached data blocks. Therefore the Weenix convention is that the `vn_mount` pointer does not cause the reference count of the vnode it is pointing to to be incremented. This is true even if `vn_mount` is not a self-reference, but instead points to the root of another file system. This behavior is acceptable because the `fs_t` structure always keeps a reference to the root of its file system. Therefore the root of a mounted file system will never be cleaned up.
 It is important to note that the `vn_mtpt` pointer in `fs_t` does increment the reference count on the vnode where the file system is mounted. This is because the mount point’s vnode’s `vn_mount` field is what keeps track of which file system is mounted at that vnode. If the vnode where to be cleaned up while a file system is mounted on it Weenix would lose the data in `vn_mount`. By incrementing the reference count on the mount point’s vnode Weenix ensures that the mount point’s vnode will not be cleaned up as long as there is another file system mounted on it.
 
-## 5.1.4 Weenix Overview for 1670 Students
-
-### Processes Overview
-As the name suggests, the Procs part of Weenix adds the capability for processes, threads, and synchronization primitives. Weenix is run on only one processor and each process has a single kernel thread. 
-
-During boot, the last thing that happens is the execution of `kmain()` which eventually calls `initproc_start()`. The goal of this function is to set up the first kernel thread and process (which are together called the init process) and execute its main routine: `initproc_run`.
-
-This is where more initialization of the system happens, specifically relating to VFS and Drivers. This is where you would run the test we provide for VFS, if you so desired.
-
-### Drivers Overview
-The drivers project manages the device drivers for terminals, disks, and the memory devices `/dev/null` and `/dev/zero`. This is the code that enables the tty to read from/write to the terminal. The memory devices are something you might be familiar with if you've used a Linux/UNIX machine: writing to `/dev/null` will always succeed (data is discarded), while reading will return `0` immediately. Writing to `/dev/zero` is the same as to `/dev/null` but reading will return as many `\0` bytes as you tried to read.
-
-You should already find some drivers code in `initproc_run` which inits 3 kernel shells on the ttys. Further, the `make_devices()` function called below `vfs_init` is used to create files for the devices that are mentioned above. Please do not modify any of the stencil code in `initproc_run`.  
-
-## 5.1.5 Getting Started
+## 5.1.4 Getting Started
 In this assignment, we will be giving you a bunch of header files and method declarations. You will supply most of the implementation. You will be working in the `fs/` module in your source tree (found under the directory `kernel/`). You will be manipulating the kernel data structures for files (`file_t` and `vnode_t`) by writing much of UNIX’s system call interface. We will be providing you with a simple in-memory file system for testing (`ramfs`). You will also need to write the special files to interact with devices.
 As always, you can run `make nyi` to see which functions must be implemented.
 The following is a brief check-list of all the features which you will be adding to Weenix in this assignment.
@@ -168,5 +154,4 @@ One tricky part of implementing a virtual file system is managing the reference 
 For this milestone, you must demonstrate that your VFS implementation:
 - Passes all tests in `vfstest`
 - Halts cleanly after running the test when typing `halt`
-You must schedule a check-in with your mentor between **Tuesday, March 18th and Tuesday, April 1st**.
 
