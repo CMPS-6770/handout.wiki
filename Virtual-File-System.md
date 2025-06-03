@@ -47,13 +47,10 @@ For every new pointer to a `vnode_t` or a `file_t`, it may be necessary to incre
 
 **VERY Important Note:** Acquiring a vnode via `vget_locked()` automatically locks the vnode to synchronize access. As a consequence of this locking you have to be careful not to cause a deadlock. If you have a parent directory it is generally safe to lock a child of this directory. However, if you want to lock any two other vnodes you should use `vlock_in_order`.
 
-#### For 1670 Students:
->**You may assume that processes properly manage reference counts when exiting.**
-
-#### For 1690 Students:
-> You HAVE to update your **procs** code to properly manage reference counts.
 
 Keeping reference counts correct is one of the toughest parts of the virtual file system. In order to make sure it is being done correctly, some sanity checking is done at shutdown time to make sure that all reference counts make sense. If they do not, the kernel will panic, alerting you to bugs in your file system. Below we discuss a few complications with this system.
+
+> **NOTE:** You will HAVE to update your **procs** code to properly manage reference counts.
 
 ### Mounting
 Before a file can be accessed, the file system containing the file must be “mounted” (a scary-sounding term for setting a couple of pointers). In standard UNIX, a superuser can use the system call `mount()` to do this. In your Weenix there is only one file system, and it will be mounted internally at bootstrap time.
@@ -91,9 +88,6 @@ The following is a brief check-list of all the features which you will be adding
 - Device vnode read/write operations: `fs/vnode_specials.c` 
 
 Make sure to read `include/fs/vnode.h`, `include/fs/file.h`, and `include/fs/vfs.h`. You will also find some relevant constants in `include/config.h`, as well as `include/fs/stat.h` and `include/fs/fctnl.h`. 
-
-#### For 1670 Students
-- It may also be helpful to take a look at `include/proc/proc.h` for more information about a process and its open files and current working directory. The current running process can be referenced by a global variable called `curproc`.
 
 ## 5.2 The ramfs File System
 The `ramfs` file system is an extremely simple file system that resides in memory and provides a basic implementation of all the file system operations. Note that `ramfs` files also cannot exceed one page (4096 bytes) in size. All of the code for `ramfs` is provided for you.
@@ -158,7 +152,7 @@ As always, we recommend using gdb to help debug. You may also find that using pr
 
 ### 5.7.1 Debugging a page fault
 
-You may encounter kernel page faults (i.e. accessing invalid memory) when debugging Weenix, and when backtracing you may not see a helpful stack trace. To debug this, we recommend following the steps listed [here](https://github.com/brown-cs1690/handout/wiki/Debugging#debugging-a-page-fault).
+You may encounter kernel page faults (i.e. accessing invalid memory) when debugging Weenix, and when backtracing you may not see a helpful stack trace. To debug this, we recommend following the steps listed [here](Debugging#debugging-a-page-fault).
 
 ### 5.7.2 Debugging reference counts
 
