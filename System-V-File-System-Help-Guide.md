@@ -91,7 +91,7 @@ It will be helpful to refer to `s5fs.h`. It contains a variety of structs and ma
 - A tool has been provided to you for helping you examine your disk without running weenix, `fsmaker`
 	- Run `./fsmaker -h` to see how to use it
 # FAQs
-The following questions (and more) can be viewed on the [Files and Memory Wiki](https://github.com/brown-cs1690/handout/wiki/Files-and-Memory-Wiki)
+The following questions (and more) can be viewed on the [Files and Memory Wiki](Files-and-Memory-Wiki)
 - How are vnodes related to inodes?
 	- Inodes are the file system counterpart to the vnodes. They are specific to the file system and they are stored on the disk (whereas vnodes are stored in kernel memory). Vnodes are put away as you use them, so by the time Weenix shuts down you shouldn't have any active vnodes. Inodes are saved on the disk, so when you want to create vnodes later you can use the inode information saved on disk (see `s5fs_read_vnode()` in `s5fs.c`)
 - What are inodes?

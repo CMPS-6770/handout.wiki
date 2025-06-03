@@ -275,7 +275,7 @@ traces. If that happens, don't worry; it doesn't mean your code is
 broken. Also, since *uthreads* is built as a library, `gdb` won't find
 the symbols in it right away, so tell it to wait for the "future shared
 library to load". Note that gdb will not be able to differentiate between the 
-different uthreads. If you need a refresher on gdb, we have put together a short section that you can find [here](https://github.com/brown-cs1690/handout/wiki/Debugging#prerequisites). 
+different uthreads. If you need a refresher on gdb, we have put together a short section that you can find [here](Debugging#prerequisites). 
 
 **If you are using an M1-M4 Mac** (although we recommend you work on our departmental server for this assignment), you'll need to run `gdb` a bit differently:
 - To run `gdb` on the `test` program, use `gdb-multiarch -ix test.gdb`.

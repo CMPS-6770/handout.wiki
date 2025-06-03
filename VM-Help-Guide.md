@@ -266,18 +266,19 @@ char *envp[1] = {NULL};
 kernel_execve("/sbin/init", argvec, envvec)
 ```
 3. If you've made it this far that means you've successfully entered userland!
-	- There are a series of tests that you can run in your user shell [which are on the VM handout](https://github.com/brown-cs1690/handout/wiki/VM#userland-tests)
+	- There are a series of tests that you can run in your user shell [which are on the VM handout](VM#userland-tests)
 	- The commands `parallel` and `repeat` are helpful for testing purposes
 	- Try using different shells concurrently
 	- Ultimately, you should **be able to pass these tests with `DYNAMIC` enabled**
 		- Some S5FS tests will fail if `DYNAMIC` is disabled
 	- Come up with creative ways to break your OS
 # Debugging
-- As always, the [debugging handout](https://github.com/brown-cs1690/handout/wiki/Debugging) is super helpful for debugging techniques. It will be particularly helpful to look at debugging pagefaults and userland
+- As always, the [debugging handout](
+	Debugging) is super helpful for debugging techniques. It will be particularly helpful to look at debugging pagefaults and userland
 	- `new-userland <test>` will be something you refer to a lot
 - Use KASSERTs, GDB, and DBG print statements
 # FAQs
-These are FAQs compiled by an OS HTA and some questions from [Files and Memory Wiki](https://github.com/brown-cs1690/handout/wiki/Files-and-Memory-Wiki)
+These are FAQs compiled by an OS HTA and some questions from [Files and Memory Wiki](Files-and-Memory-Wiki)
 ## Vmmap/Vmarea
 - Do not make your page numbers `uint32_t`, instead make them `size_t`
 - Where should I set the vmmap's `vmm_proc` field?
