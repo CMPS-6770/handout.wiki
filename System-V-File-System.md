@@ -92,7 +92,7 @@ Although this may sound like common sense, it is important that you use a fileâ€
 
 You always need to check for things that can go wrong. When an error condition occurs, you should return `-errno` where `errno` is the error number that indicates the type of error that occurred. For example, if you run out of free data blocks when attempting to write to a new block of a file, you should return `-ENOSPC`. You should __always__ check the return value from non-void functions you call, and if the returned value is negative you often need to propagate it up. Returning `-1` or setting the current threadâ€™s `-errno` variable is not correct.
 
-> ### Note for 169/267:
+> ### Note:
 > If you know that some error condition should always be dealt with at the VFS layer, you should assert that it does not occur in the S5FS layer to identify bugs in your VFS implementation while you develop.
 
 We have tried to indicate some errors that you should check for in the comments, but we have probably not mentioned all of them, so you should go over your code thoroughly to make sure that you handle all possible errors.
