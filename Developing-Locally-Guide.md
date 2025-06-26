@@ -111,9 +111,51 @@ Run the following command from your home directory in the container: <br>
 
 ### SSH
 
-You can develop locally, but you will have to `ssh` through a terminal window locally to run your code (and transfer your code using `scp` or Github to department machines). You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). This will require that you have an X11 server installed on your local machine. (See [Step 1 X11 Server](Developing-Locally-Guide#step-1-x11-server) and install one for your machine). Then, in order to have ssh forward the Weenix window, you will need to ssh into the server using the `-Y` flag. e.g. `ssh -Y <tulanelogin>@itcsamaus1p01.tulane.edu`. The `-Y` flag is case sensitive. 
+You can develop locally, but you will have to `ssh` through a terminal window locally to run your code (and transfer your code using `scp` or Github to department machines). You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). This will require that you have an X11 server installed on your local machine. (See [Step 1 X11 Server](Developing-Locally-Guide#step-1-x11-server) and install one for your machine). Then, in order to have ssh forward the Weenix display window, you will need to ssh into the server with X11 forwarding enabled.
 
-Don't forget, in order to connect to this department machine, you must be connected to
+##### Mac/Linux
+
+Use your regular terminal to SSH into the server using the following command:
+
+`ssh -Y <tulanelogin>@itcsamaus1p01.tulane.edu` 
+
+The `-Y` flag enables X11 forwarding and is case sensitive. 
+
+##### Windows
+
+We recommend that you install and use [PuTTY](https://www.putty.org/).
+
+When you launch PuTTY
+1) Enter `itcsamaus1p01.tulane.edu` as the hostname. 
+2) Edit the PuTTY session settings to enable X11 Forwarding: 
+    - In the "PuTTY Configuration" window, Category > Connection > SSH > X11 > Enable X11 Forwarding.
+
+Now you can connect to the server. You will be prompted for your username and password for authentication.
+
+#### Pro-tip: set up passwordless authentication
+
+To do this
+
+1) Generate ssh keys on your host machine.
+    - In a terminal (powershell on windows) on your host machine run the command `ssh-keygen`.
+    - You will be prompted for a location to store the keys, and then
+    for a passphrase for your keys. Having a passphrase is more secure, but not necessary and would require you to configure an ssh agent on your host machine. You can hit enter through all these prompts, using the default location and no passphrase.
+2) Copy your public key to the server.
+    - On Mac/Linux
+        - use the command `ssh-copy-id <tulanelogin>@itcsamaus1p01.tulane.edu`
+    - On Windows
+        - Navigate into the `.ssh` directory in your home directory
+        - Open your public key (the file that ends in the `.pub` extension) using notepad
+        - Copy the contents of the file
+        - SSH into the server, on the server:
+            - `mkdir -p ~/.ssh`
+            - `touch ~/.ssh/authorized_keys`
+            - `chmod 700 ~/.ssh`
+            - `chmod 600 ~/.ssh/authorized_keys`
+            - Open the file `~/.ssh/authorized_keys` using vi (could also use nano if familiar) and paste your public key into that file (at the bottom if there are already entries in it). If you are unfamiliar with vi, ask gemini how to edit and close a file using vi.
+        - Now, the next time you ssh into the server, authentication should be automatic and you will not be prompted for your password.
+
+**Don't forget,** in order to connect to this department machine, you must be connected to
 [Tulane's VPN](https://it.tulane.edu/virtual-private-network-vpn).
 
 #### Server config
@@ -133,7 +175,7 @@ In the first terminal, you will `make` and run weenix `./weenix -n`.
 
 ![weenix vncport](./figures/weenix-vncport.png)
 
-In the second terminal, you will run `vncviewer localhost:[vncportnum]`
+In the second terminal (this one must have X11 fowarding enabled), you will run `vncviewer localhost:[vncportnum]`
 
 ![vnc viewr](./figures/vncviewer.png)
 
@@ -148,10 +190,10 @@ You can use VSCode to connect to our departmental server through `ssh`. See
 the Our Development Server page in Module 0 of canvas.
 
 Note that while you can directly edit the files through VSCode, you will not
-be able to run Weenix through the VSCode terminal due to the need for X
-forwarding. **You must open a separate terminal window and SSH with X forwarding
-enabled into our departmental server (using the `-Y` flag for SSH). You can
-then run Weenix through that terminal (`./weenix -n`).**
+be able to run Weenix through the VSCode terminal due to the need for X11
+forwarding. **You must open a separate terminal window and SSH into our
+departmental server with X11 forwarding enabled. You will run Weenix through 
+this terminal.**
 
 ## Other Methods
 ⚠️ We have not tested these methods in a while, so we cannot guarantee they still work. We **strongly recommend** using the container instead, or developing remotely on the department machines if you encounter issues with the former setup.
