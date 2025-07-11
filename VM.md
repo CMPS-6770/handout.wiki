@@ -312,7 +312,7 @@ Anonymous objects are easy to implement, however, you will also need a
 much more sophisticated form of memory object called a shadow object to
 implement `fork()`. These will be used to implement copy-on-write for
 privately-mapped blocks that are accessed after forking. Because of how
-involved shadow objects must be, you should refer to lecture slides or
+involved shadow objects must be, you should refer to assignment slides or
 the book for more general information about how and why they are used.
 The rest of this section will only cover how to implement them in
 Weenix.
