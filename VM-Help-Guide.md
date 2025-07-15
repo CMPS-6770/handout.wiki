@@ -369,7 +369,7 @@ char* mapped_region = mmap(....some file....); // mapped some file starting from
 	- This is to be expected! This is because the statically linked binaries take up too much space on the disk (this should change once DYNAMIC is enabled)
 # Getting Started (2)
 - Double check that VM = 1 is set in `Config.mk` and run `make clean all`
-- Read. Read through all of the documentation we give you. It will save you _a lot_ of time if you spend some time reading through things and understanding how S5FS works. You won't get a 100% understanding on your first read, but it's good to have some baseline understanding of what you're implementing
+- Read. Read through all of the documentation we give you. It will save you _a lot_ of time if you spend some time reading through things and understanding how VM works. You won't get a 100% understanding on your first read, but it's good to have some baseline understanding of what you're implementing
 - This is a big project, so we've provided a roadmap you can use:
     - Start with `vmmap.c`. Make all mappings shared for now (or comment out code that uses shadow functions)
     - Implement the pagefault handler in `pagefault.c`
