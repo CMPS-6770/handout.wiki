@@ -1,4 +1,4 @@
-# Virtual Memory
+# Virtual Memory (CMPS 6770 only)
 
 ## Introduction
 
@@ -28,8 +28,7 @@ been using them so far.
 
 For additional wiki information, also see the [Files and Memory Wiki](Files-and-Memory-Wiki).
 
-The hard deadline for VM is **Wednesday, August 6th**. The deadline to attend
-your final OS demonstration is **Friday, August 8th**.
+The hard deadline for VM is **Friday, April 24th**. 
 
 ## Virtual Memory Maps
 
