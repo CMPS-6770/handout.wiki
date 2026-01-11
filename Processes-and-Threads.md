@@ -1,6 +1,6 @@
 # Processes and Threads
 
-The soft deadline for Procs is **Wednesday, June 4th**.
+The soft deadline for Procs is **Wednesday, February 11th**.
 
 ## 3.1 Introduction
 This assignment, “Procs”, provides the basic
