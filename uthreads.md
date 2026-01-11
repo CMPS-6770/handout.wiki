@@ -7,7 +7,7 @@ condition variables, and a priority-based scheduler. Having completed
 this assignment, you should be able to write multi-threaded applications
 using your package instead of, say, *pthreads*. 
 
-Download the stencil [here](https://classroom.github.com/a/yOW3DXv5).
+Download the stencil [here](https://classroom.github.com/a/v2KOLBMb).
 
 If this is your first time installing a Github Classroom assignment, or you 
 need a refresher, please refer to the 
@@ -19,7 +19,7 @@ with the proper libraries installed. We recommend using our departmental
 development server for this assignment.
 
 Be sure to make commits frequently so you won’t lose your work! This project is 
-due on **May 28th at 11:59 PM ET**. 
+due on **Jan 30th at 11:59 PM**. 
 
 Finally, use our Q&A platform on
 [EdStem](https://edstem.org).
