@@ -1,6 +1,6 @@
 ## Getting Started
 
-To get started, accept the [Weenix Assignment](https://classroom.github.com/a/MIhotapa) from GitHub Classroom. 
+To get started, accept the [Weenix Assignment](https://classroom.github.com/a/2kzYpDEf) from GitHub Classroom. 
 
 > Make sure to read the page ["Developing Locally"](Developing-Locally-Guide) before running Weenix. 
 
