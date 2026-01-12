@@ -17,7 +17,10 @@ Welcome to the handout wiki!
 2.  [Drivers](Drivers) ([Drivers Help Guide](Drivers-Help-Guide))
 3.  [Virtual File System](Virtual-File-System) ([Virtual File System Help Guide](Virtual-File-System-Help-Guide))
 4.  [System V File System](System-V-File-System) ([System V File System Help Guide](System-V-File-System-Help-Guide))
-5.  [VM](VM) ([VM Help Guide](VM-Help-Guide))
+5.  [VM](VM) ([VM Help Guide](VM-Help-Guide)) (CMPS 6770 only)
+
+Assignments 1-4 will be completed by students in both CMPS 4770 and CMPS 6770.
+Assignment 5, VM, will be completed by students in CMPS 6770.
 
 ### Appendices
 
