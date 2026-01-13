@@ -9,9 +9,9 @@ It would be a great idea to ensure that you've caught as many bugs as possible i
 
 The soft deadlines for VFS are: 
 - CMPS 6770
-    - **Friday, March 13th**
+    - **Monday, March 16th**
 - CMPS 4770
-    - **Friday, April 3rd**
+    - **Monday, April 6th**
 
 ## Additional Documentation
 **Please see the [Virtual File System Help Guide](Virtual-File-System-Help-Guide) for helpful tips and clarifications!**

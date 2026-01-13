@@ -1,10 +1,10 @@
 # Drivers
 The deadlines for Drivers are 
 - CMPS 6770
-    - Implementation: **Friday, February 27th**
+    - Implementation: **Monday, March 2nd**
     - Check-in: **Friday, March 6th**
 - CMPS 4770
-    - Implementation:  **Friday, March 6th**
+    - Implementation:  **Monday, March 9th**
     - Check-in: **Friday, March 13th**
 
 ## 4.1 Introduction
