@@ -1,8 +1,13 @@
-This year, we are introducing a new development environment for the class using a Podman/Docker container. This will allow you to develop fully locally, without having to connect to department machines. However, since this is the first time we are rolling out this setup, we are also including instructions to develop on department machines, in case anything goes wrong with the container. This guide will show you how to set up both of these environments.
+To set up a local development environment, you will use a Podman/Docker
+container. This will allow you to develop fully locally, without having to
+connect to department machines. Compiling and running will (almost certainly)
+be faster locally than remotely. However, just in case anything goes wrong with
+the container, we have also published instructions for
+[developing on our department server](Using-Departmental-Server).
 
 **Disclaimer: This guide looks daunting, but rest assured that you will only need to set this up once. If you encounter any issue, please post on Ed or come see us in office hours**
 
-## Method 1: OS Development Container (Recommended)
+# Setting up an OS Development Container (Recommended Weenix development method)
 To run our environment, there are three main components you need to configure on your system:
 - **An X11 Server**, which is a framework powering GUI applications in Linux. You will need this to view the Weenix terminal.
 - **Docker or Podman**, which allows you to build and run the OS container, and run code in the course.
@@ -10,20 +15,20 @@ To run our environment, there are three main components you need to configure on
 
 Depending on your computer's OS, you will need to follow different instructions. 
 
-### Step 1: X11 Server
+## Step 1: X11 Server
 *Shout out to Brown's CSCI 1680 Staff who wrote this [Container Setup guide](https://hackmd.io/@csci1680/container-setup), which helped a lot in writing this section of the guide.*
 
-#### MacOS
+### MacOS
 1. Download and install [XQuartz](https://www.xquartz.org/). Run the installer, and allow the app to make changes when prompted. You may need to log out and log back in to your system to apply changes.
 2. Run XQuartz from the application menu. Once it opens, go to the menu bar at the top of your screen and select **XQuartz > Settings**. Go to the Security tab and check the box labeled "Allow connections from network clients". This will allow the container to connect to your X server.
 3. You can now quit XQuartz; it should re-open automatically when you run Weenix.
 
-#### Windows
+### Windows
 1. Download and install [VcXsrv](https://sourceforge.net/projects/vcxsrv/). Follow the instructions and use default settings.
 2. There should be a new icon on your desktop "XLaunch". Click on it, and keep clicking Next in the bottom right of the window until the window disappears.
 3. In the future, remember to run VcXsrv every time you need to run Weenix. You can do so by repeating step 2.
 
-#### Linux
+### Linux
 If you are using Linux, you most probably already have an X server installed. You should just ensure that `xhost`, a tool used to control access to the X server, is installed.
 
 You can check that by running:
@@ -31,10 +36,10 @@ You can check that by running:
 
 If the result is `xhost not found`, you will need to install this on your system. The command to do so varies across distributions; you can probably find the right one by Google-ing. If you need any help with this, feel free to post on Ed.
 
-### Step 2: Install Docker/Podman
+## Step 2: Install Docker/Podman
 Whether you install Docker or Podman depends on your computer's architecture. On M1-M4 Macs, we've had better results at emulating x86_64 programs (such as Weenix) using Podman's virtual machines, as opposed to simply running a Docker container. 
 
-#### Installing Podman (M1-M4 Macs ONLY)
+### Installing Podman (Apply Silicon Macs ONLY)
 1. Head to the [Podman website](https://podman.io), click the Download button and click "Podman Desktop for macOS". <br> 
 <img width="300" alt="podman-dl" src="https://github.com/user-attachments/assets/ea802325-7611-420d-b0ed-556922eca225" /> <br>
 2. Open the `.dmg` file you downloaded and drag and drop the app in the Applications folder.
@@ -42,26 +47,26 @@ Whether you install Docker or Podman depends on your computer's architecture. On
 4. When the extension finishes downloading, click the bottom left "Settings" icon, and head to the "Preferences" section (last section in the settings menu). There, search for "Rosetta". Switch the toggle off. 
 <img width="929" alt="rosetta-toggle" src="https://github.com/user-attachments/assets/34b312b0-b89a-423e-9109-8f4ec07d4ac5" />
 
-#### Installing Docker (all other x86_64 computers)
+### Installing Docker (all other x86_64 computers)
 
-##### Windows
+#### Windows
 1. Install [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install#install-wsl-command) (WSL) and the Ubuntu Linux distribution by opening PowerShell or Windows Command Prompt in administrator mode (right-clicking and selecting "Run as administrator") and running the `wsl --install` command. Then restart your computer.
 2. Run `wsl -l -v` to see what distributions you have installed. If none go to the Windows store and install Ubuntu 24.04. If you encounter an error, make sure that the box Virtual Machine Platform is checked off within the Windows Features Control Panel
 3. Install [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop).
 4. Ensure the [WSL 2 back-end](https://aka.ms/vscode-remote/containers/docker-wsl2) is enabled: Right-click on the Docker taskbar item and select Settings. Check Use the WSL 2 based engine and verify your distribution is enabled under Resources > WSL Integration.
 
-##### macOS
+#### macOS
 1. Install [Docker Desktop for Mac](https://www.docker.com/products/docker-desktop)
 
-##### Linux
+#### Linux
 1. Follow the [official install instructions for Docker CE/EE for your distribution](https://docs.docker.com/install/#supported-platforms). If you are using Docker Compose, follow the [Docker Compose directions](https://docs.docker.com/compose/install/) as well.
 2. Add your user to the `docker` group by using a terminal to run: `sudo usermod -aG docker $USER`
 3. Sign out and back in again so your changes take effect.
 
-### Step 3: Set Up Visual Studio Code
+## Step 3: Set Up Visual Studio Code
 Install [Visual Studio Code](https://code.visualstudio.com/), then install the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers). 
 
-### Step 4: Setting Up the Container
+## Step 4: Setting Up the Container
 1. Find the directory where you want to store your coursework, and [clone the `os-devcontainer` repository](https://github.com/CMPS-6770/os-devcontainer): <br> `git clone https://github.com/CMPS-6770/os-devcontainer`.
 2. Navigate to the directory you just cloned `cd os-devcontainer`. If on Windows, launch WSL with the `wsl` command.
 3. Run `cd container`, then `./build-container`. This command will build your Docker/Podman image, which may take a few minutes.
@@ -69,23 +74,23 @@ Install [Visual Studio Code](https://code.visualstudio.com/), then install the [
 
 If you see something like `cmps6770-user@docker-desktop:~$`, you're good to go! You can now run any Linux commands from this command line. To exit the container, type `exit` or `Ctrl-D`.
 
-### Using the Container
+## Using the Container
 You might have noticed a directory called home inside of `os-devcontainer`. This is where the container’s home directory is mounted to. That means any changes made in one will be reflected in the other.
 
-#### 1. Cloning the stencil for an assignment
+### 1. Cloning the stencil for an assignment
 Whenever you clone an assignment, either clone it into `os-devcontainer/home`, or your home directory inside of the container (`/home/cmps6770-user`).
 
 **Tip:** You can cache your GitHub credentials so you don’t have to enter them every time with the following command: <br>
 `git config --global credential.helper store`
 
-#### 2. Starting the container
+### 2. Starting the container
 If you haven’t already, start your container with `./run-container`. This needs to be run from WSL if you are on Windows. Make sure the Docker Desktop app is running in the background.
 
-#### 3. Open the Assignment in VS Code
+### 3. Open the Assignment in VS Code
 A neat feature of the Dev Container extension in VS Code is that you can connect to the container's console, as if you were running VS Code on it directly. To do so:
 
 1. Launch VS Code
-2. **If you are NOT using an M1-M4 Mac, ignore this step**. Otherwise, you need to make sure the Dev Containers extension looks for Podman containers, instead of Docker containers (which is the default option): <br>
+2. **If you are NOT using an Apple Silicon Mac, ignore this step**. Otherwise, you need to make sure the Dev Containers extension looks for Podman containers, instead of Docker containers (which is the default option): <br>
   2.1. In the bottom left of the page, click the cogwheel, then head to "Settings". <br> ![vscode-cogwheel](https://github.com/user-attachments/assets/9e4c5838-17a3-426c-bbc2-d33ed788add9) <br> 
   2.2. A window opens up. Look for "podman". In the "Dev › Containers: Docker Path" setting, change `docker` to `podman`. **Note that you might need to revert this when developing for another class which uses regular Docker containers.** ![dockerpath-setting](https://github.com/user-attachments/assets/1fd2e8ed-93f9-4fe5-8dda-121a04f65d8e) <br> 
   2.3. Exit the settings
@@ -105,100 +110,12 @@ A neat feature of the Dev Container extension in VS Code is that you can connect
 Run the following command from your home directory in the container: <br>
 `sudo chmod -R 755 .vscode-server/extensions`
 
-**✅ Congratulations, you've successfully set up the development environment. However, we highly recommend you take the time to learn how to set up a connection with the department machines. If there are any bugs in the container later on, this will allow you to continue developing without interruption.**
+**✅ Congratulations, you've successfully set up the development environment. However, we highly recommend you take the time to learn how to [set up a connection with the departmental server](Using-Departmental-Server). If there are any bugs in the container later on, this will allow you to continue developing without interruption.**
 
-## Method 2: Connecting to Department Machines (Backup)
-
-### SSH
-
-You can develop locally, but you will have to `ssh` through a terminal window locally to run your code (and transfer your code using `scp` or Github to department machines). You will need to forward X windows but only when spawning the emulator for Weenix (QEMU). This will require that you have an X11 server installed on your local machine. (See [Step 1 X11 Server](Developing-Locally-Guide#step-1-x11-server) and install one for your machine). Then, in order to have ssh forward the Weenix display window, you will need to ssh into the server with X11 forwarding enabled.
-
-##### Mac/Linux
-
-Use your regular terminal to SSH into the server using the following command:
-
-`ssh -Y <tulanelogin>@itcsamaus1p01.tulane.edu` 
-
-The `-Y` flag enables X11 forwarding and is case sensitive. 
-
-##### Windows
-
-We recommend that you install and use [PuTTY](https://www.putty.org/).
-
-When you launch PuTTY
-1) Enter `itcsamaus1p01.tulane.edu` as the hostname. 
-2) Edit the PuTTY session settings to enable X11 Forwarding: 
-    - In the "PuTTY Configuration" window, Category > Connection > SSH > X11 > Enable X11 Forwarding.
-
-Now you can connect to the server. You will be prompted for your username and password for authentication.
-
-#### Pro-tip: set up passwordless authentication
-
-To do this
-
-1) Generate ssh keys on your host machine.
-    - In a terminal (powershell on windows) on your host machine run the command `ssh-keygen`.
-    - You will be prompted for a location to store the keys, and then
-    for a passphrase for your keys. Having a passphrase is more secure, but not necessary and would require you to configure an ssh agent on your host machine. You can hit enter through all these prompts, using the default location and no passphrase.
-2) Copy your public key to the server.
-    - On Mac/Linux
-        - use the command `ssh-copy-id <tulanelogin>@itcsamaus1p01.tulane.edu`
-    - On Windows
-        - Navigate into the `.ssh` directory in your home directory
-        - Open your public key (the file that ends in the `.pub` extension) using notepad
-        - Copy the contents of the file
-        - SSH into the server, on the server:
-            - `mkdir -p ~/.ssh`
-            - `touch ~/.ssh/authorized_keys`
-            - `chmod 700 ~/.ssh`
-            - `chmod 600 ~/.ssh/authorized_keys`
-            - Open the file `~/.ssh/authorized_keys` using vi (could also use nano if familiar) and paste your public key into that file (at the bottom if there are already entries in it). If you are unfamiliar with vi, ask gemini how to edit and close a file using vi.
-        - Now, the next time you ssh into the server, authentication should be automatic and you will not be prompted for your password.
-
-**Don't forget,** in order to connect to this department machine, you must be connected to
-[Tulane's VPN](https://it.tulane.edu/virtual-private-network-vpn).
-
-#### Server config
-Once connected to the server, before running weenix, you need to update your PATH variable to point to the location of a critical piece of software (qemu).
-
-Add the following line to the end of your `~/.bashrc` file:
-
-`export PATH=$PATH:/usr/libexec`
-
-Then exit and log back into the server. Now you are all set to run Weenix.
-
-#### Running Weenix
-
-To run Weenix and see it on your local machine, you will need to have two terminals ssh'd into our server, one to run Weenix, and a second to run `vncviewer` which will forward the graphics.
-
-In the first terminal, you will `make` and run weenix `./weenix -n`.
-
-![weenix vncport](./figures/weenix-vncport.png)
-
-In the second terminal (this one must have X11 fowarding enabled), you will run `vncviewer localhost:[vncportnum]`
-
-![vnc viewr](./figures/vncviewer.png)
-
-This will open up a window on your local machine to view your running Weenix.
-
-Note: You won't have a Weenix window to display until you implement enough of 
-the Procs assignment so that Weenix does not panic.
-
-#### VSCode SSH and Weenix
-
-You can use VSCode to connect to our departmental server through `ssh`. See
-the Our Development Server page in Module 0 of canvas.
-
-Note that while you can directly edit the files through VSCode, you will not
-be able to run Weenix through the VSCode terminal due to the need for X11
-forwarding. **You must open a separate terminal window and SSH into our
-departmental server with X11 forwarding enabled. You will run Weenix through 
-this terminal.**
-
-## Other Methods
+# Other Methods
 ⚠️ We have not tested these methods in a while, so we cannot guarantee they still work. We **strongly recommend** using the container instead, or developing remotely on the department machines if you encounter issues with the former setup.
 
-### Running Weenix Natively
+## Running Weenix Natively
 If you run Linux on your laptop, you may be able to install QEMU and other dependencies to build and run Weenix. Run the following command to do so:
 
 ```
@@ -208,84 +125,21 @@ If a package that is being installed is not available, please make a post on EdS
 
 If you use any other setup, we may not be able to provide support in resolving any issues that you might come across.
 
-### Virtual Machines (Vagrant)
-If you want to work on Weenix on your own machine and not have to create an ssh connection or depend on the department machines to run your code, we recommend using Vagrant. Using Vagrant and the Vagrantfile provided in the directory you cloned, you can spawn a VM running Linux with all dependencies necessary for running Weenix. *Because VirtualBox does not support virtualization for ARM processors, those who are using M1s and M2s will not be able to use this setup, please see the section on setting up the container or working from department machines*. 
-
-To get this working:
-1. Install an X server and an SSH client. 
-* For Mac, this will be [XQuartz](https://www.xquartz.org/).
-* For Windows, this will be [PuTTY](https://www.putty.org/) and [MobaXTerm](https://mobaxterm.mobatek.net/).
-2. Clone your assignment repository from GitHub Classroom onto your computer and `cd` into the directory.
-3. Follow the instructions to [setup Vagrant here](https://docs.google.com/document/d/1smtXZF_3lgogzD4JJzcsmnHJaxJcw2w9UDjidpJNKRM/edit#heading=h.dgsllnq0w6fa)—provided from cs33.
-
-Please use the Vagrantfile in the assignment stencil or the one below, instead of the one provided in the guide. 
-```
-VAGRANT_BOX_MEMORY = 4096
-VAGRANT_BOX_CPUS = 4
-Vagrant.configure("2") do |config|
-  # Ubuntu 18
-  config.vm.box = "ubuntu/bionic64"
-  config.ssh.forward_x11 = true
-  # Set the Vagrant box's RAM
-  config.vm.provider :virtualbox do |vb|
-    vb.memory = VAGRANT_BOX_MEMORY
-    vb.cpus = VAGRANT_BOX_CPUS
-  end
-  # Add to the vagrant box's provisioning script: install dependencies for weenix
-  config.vm.provision :shell, :inline => %Q{
-    sudo apt-get update
-    sudo apt-get install python2.7 python-minimal cscope nasm make build-essential grub2-common qemu xorriso genisoimage xterm gdb -y
-  }
-end
-```
-
-4. In your assignment repository on your home computer, run `vagrant up` from the terminal on macOS or Linux, or from git bash on Windows. Vagrant will traverse up until it finds the Vagrantfile at the root of the repository, create a VM with the correct specifications, and launch it in the background (headless). This will take some time. After these steps, your virtual machine will be setup.
-
-##### Mac/Linux
-5. To ssh into the vagrant VM to run your code use the following command `vagrant ssh`
-    * (Weenix) When running Weenix, it is important that when you ssh, you enable X forwarding with the following command: `vagrant ssh -- -Y`. This command is case sensitive.
-6. Once you're SSH'd in, use the command `cd /vagrant` to enter the shared directory. You can compile and run your code from here.
-
-##### Windows
-5. Watch the following [YouTube video](https://www.youtube.com/watch?v=MlACzrm0SCw), which has an explanation for how to connect to your VM with PuTTY. 
-6. Edit the PuTTY session settings to enable X11 Forwarding: in the "PuTTY Configuration" window, Category > Connection > SSH > X11 > Enable X11 Forwarding.
-7. Run the vagrant VM by double clicking on the saved PuTTY vagrant session that was just created.
-8. Once you're SSH'd in, if you are not already in your shared Weenix directory. Use the command `cd /vagrant` to enter the shared directory. You can compile and run your code from here.
-
-#### Using the VM
-When you're done working, remember to run `vagrant suspend` or `vagrant halt` from the same place you ran `vagrant up`, otherwise your VM will continue running in the background. 
-
-The commands that you will use most frequently are the following: 
-* `vagrant up` will turn on your VM
-* `vagrant halt` will shut down your VM (you will have to run `vagrant up` in order to use your VM)
-* `vagrant ssh` allows you to connect to your VM 
-* `vagrant status` allows you to check the status of your VM 
-* To see more commands for `vagrant`, please see the following [resource](https://developer.hashicorp.com/vagrant/docs/cli). 
-
-#### Troubleshooting
-If you’re on a Mac and VirtualBox fails to install, follow [these steps](https://medium.com/@DMeechan/fixing-the-installation-failed-virtualbox-error-on-mac-high-sierra-7c421362b5b5) to change your security settings in Systems Preferences.
-
-If running `vagrant up` times out, we recommend trying the following steps: 
-* Make sure that intel virtualization has been enabled (Windows specific)
-* Run `vagrant destroy`, followed by `vagrant up`
-* Make sure that the version of vagrant that you are using is up to date and turn on cable connect for the VM. You can do this by going into the VirtualBox application, selecting the VM, navigating to Settings > Network > Advanced, and turning cable connect on. 
-
 As always, if you run into any questions or problems, please don’t hesitate to reach out to us on EdStem. 
 
-## Frequently Asked Questions 
+# FAQs/Troubleshooting
 
-* If your cursor gets stuck within QEMU, you can hold `CTRL + ALT` to regain full control of the curson and move it outside of QEMU.
+* If your cursor gets stuck within QEMU, you can hold `CTRL + ALT` to regain full control of the cursor and move it outside of QEMU.
 
 * If you see the following error after running `./weenix -n`: 
 
 ```
 QEMU error: Could not initialize SDL(No available video device) - exiting
 ```
-Make sure that you have both:
-1. installed an X server as described in step 3 of the "Vagrant" section. 
-2. if running Weenix using a VM, that you have ssh'ed with `vagrant ssh -- -Y`. 
 
-If none of the above suggestions help, please feel free to make a post on EdStem! 
+Make sure that you have installed an X server as described in Step 1: X11 Server above. 
+
+If this doesn't help, please feel free to make a post on EdStem! 
 
 * If you see the following error after running `./weenix -n`: 
 
@@ -301,17 +155,21 @@ Run `chmod +x weenix` to fix it.
 ```
 Run `dos2unix weenix` to fix it.
 
-* If you are using SSH and see the following issue when trying to gdb:
-```
-preinit.gdb:1: Error in sourced command file:
-localhost:1234: Cannot assign requested address.
-Breakpoint 1 at 0xffff80000011278b: file util/debug.c, line 216.
-Breakpoint 2 at 0xffff8000001000e6: file entry/entry.c, line 10.
-init.gdb:40: Error in sourced command file:
-The program is not being run.
-```
-Make sure you are connected to Brown wifi. If you are unable to connect to Brown wifi, please use FastX instead.
+* If you get an error saying:
 
-* Make sure to close all QEMU windows before re-running Weenix as previous sessions can interfere.
+```
+gtk initialization failed
+```
 
-* To avoid symlink issues that occur in VM for students who use Windows, it is recommended that files are pushed and pulled through GitHub rather than using WinSCP to transfer files from home computers to department machines.
+The solution depends on the OS you are running:
+
+- On **macOS**, go to another terminal (outside your container/SSH) and type `xhost +localhost`. If it still doesn't work, make sure you ticked the "Allow connections from network clients" option in XQuartz (see ["Developing Locally"](Developing-Locally-Guide))
+- On **Linux**, if you are using the container, exit it and open `docker-run-container.sh` in your favorite text editor. Change the third to last line from `-e DISPLAY=host.docker.internal:0 \` to:
+
+```
+-e DISPLAY=:1 \
+```
+
+- On **Windows**, make sure VcXsrV is open.
+
+If none of these work, please post on Ed or reach out in hours.
