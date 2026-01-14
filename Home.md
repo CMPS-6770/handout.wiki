@@ -1,7 +1,7 @@
 Welcome to the handout wiki!
 
 ### Guides for setting up:
-1. [Developing Locally Guide](Developing-Locally-Guide)
+1. [Development Environment](Development-Environment)
 2. [Github and Gradescope](Github-and-Gradescope)
 
 ### Threads Assignment
