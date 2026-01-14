@@ -1,16 +1,25 @@
 # Connecting to Departmental Server (Backup Weenix development method)
 
+## Install an X11 Server on your local machine
+
+An X11 server is necessary to see the Weenix QEMU window when it is run.
+
+Follow the instructions in [Development Environment#X11 Server Setup](Development-Environment#X11-Server-Setup) to install an X11 server on your
+local machine.
+
 ## SSH
 
 You can develop remotely on our departmental server by ssh'ing into it, cloning
 your project(s) onto it, and compiling and running there.
 
-When you want to spawn weenix, you will need to forward X windows in order to
-see the QEMU emulator. This will require that you have an X11 server installed
-on your local machine. (See [Step 1 X11 Server](Developing-Locally-Guide#step-1-x11-server)
-and install one for your machine). Then, in order to have ssh forward the Weenix
-display window, you will need to ssh into the server with X11 forwarding
-enabled (following the instructions below, you will do this).
+When you run Weenix on the server, the QEMU window displaying Weenix will be
+forwarded to the X11 server running on your local machine so that window can
+be displayed locally. For this to work, you will need to ssh into the server
+with X11 forwarding enabled (you also need an X11 server installed locally, but
+we presume you've already followed the instructions linked above.) 
+
+Following the instructions below, you will by default forward X11 windows,
+but it is good to be aware of.
 
 ### Mac/Linux
 

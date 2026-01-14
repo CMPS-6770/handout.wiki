@@ -15,26 +15,14 @@ To run our environment, there are three main components you need to configure on
 
 Depending on your computer's OS, you will need to follow different instructions. 
 
-## Step 1: X11 Server
 *Shout out to Brown's CSCI 1680 Staff who wrote this [Container Setup guide](https://hackmd.io/@csci1680/container-setup), which helped a lot in writing this section of the guide.*
 
-### MacOS
-1. Download and install [XQuartz](https://www.xquartz.org/). Run the installer, and allow the app to make changes when prompted. You may need to log out and log back in to your system to apply changes.
-2. Run XQuartz from the application menu. Once it opens, go to the menu bar at the top of your screen and select **XQuartz > Settings**. Go to the Security tab and check the box labeled "Allow connections from network clients". This will allow the container to connect to your X server.
-3. You can now quit XQuartz; it should re-open automatically when you run Weenix.
+## Step 1: Install an X11 Server
 
-### Windows
-1. Download and install [VcXsrv](https://sourceforge.net/projects/vcxsrv/). Follow the instructions and use default settings.
-2. There should be a new icon on your desktop "XLaunch". Click on it, and keep clicking Next in the bottom right of the window until the window disappears.
-3. In the future, remember to run VcXsrv every time you need to run Weenix. You can do so by repeating step 2.
+An X11 server is necessary to see the Weenix QEMU window when it is run.
 
-### Linux
-If you are using Linux, you most probably already have an X server installed. You should just ensure that `xhost`, a tool used to control access to the X server, is installed.
-
-You can check that by running:
-`which xhost`
-
-If the result is `xhost not found`, you will need to install this on your system. The command to do so varies across distributions; you can probably find the right one by Google-ing. If you need any help with this, feel free to post on Ed.
+Follow the instructions in [Development Environment#X11 Server Setup](Development-Environment#X11-Server-Setup) to install an X11 server on your
+local machine.
 
 ## Step 2: Install Docker/Podman
 Whether you install Docker or Podman depends on your computer's architecture. On M1-M4 Macs, we've had better results at emulating x86_64 programs (such as Weenix) using Podman's virtual machines, as opposed to simply running a Docker container. 
