@@ -23,8 +23,7 @@ be displayed locally. For this to work, you will need to ssh into the server
 with X11 forwarding enabled (you also need an X11 server installed locally, but
 we presume you've already followed the instructions linked above.) 
 
-Following the instructions below, you will by default forward X11 windows,
-but it is good to be aware of.
+Following the instructions below, you will by default forward X11 windows.
 
 ### Mac/Linux
 
@@ -44,6 +43,10 @@ When you launch PuTTY
     - In the "PuTTY Configuration" window, Category > Connection > SSH > X11 > Enable X11 Forwarding.
 
 Now you can connect to the server. You will be prompted for your username and password for authentication.
+
+### SSH username and password
+
+Your username and password are your standard tulane username and password.
 
 ### Pro-tip: set up passwordless authentication
 
