@@ -7,7 +7,8 @@ the container, we have also published instructions for
 
 **Disclaimer: This guide looks daunting, but rest assured that you will only need to set this up once. If you encounter any issue, please post on Ed or come see us in office hours**
 
-# Setting up an OS Development Container (Recommended Weenix development method)
+# Setting up a Development Container
+
 To run our environment, there are three main components you need to configure on your system:
 - **An X11 Server**, which is a framework powering GUI applications in Linux. You will need this to view the Weenix terminal.
 - **Docker or Podman**, which allows you to build and run the OS container, and run code in the course.
@@ -25,7 +26,7 @@ Follow the instructions in [Development Environment#X11 Server Setup](Developmen
 local machine.
 
 ## Step 2: Install Docker/Podman
-Whether you install Docker or Podman depends on your computer's architecture. On M1-M4 Macs, we've had better results at emulating x86_64 programs (such as Weenix) using Podman's virtual machines, as opposed to simply running a Docker container. 
+Whether you install Docker or Podman depends on your computer's architecture. On Apple Silicon Macs, we've had better results at emulating x86_64 programs (such as Weenix) using Podman's virtual machines, as opposed to simply running a Docker container. 
 
 ### Installing Podman (Apply Silicon Macs ONLY)
 1. Head to the [Podman website](https://podman.io), click the Download button and click "Podman Desktop for macOS". <br> 
