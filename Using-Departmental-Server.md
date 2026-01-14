@@ -74,7 +74,7 @@ To do this
 **Don't forget,** in order to connect to this department machine, you must be connected to
 [Tulane's VPN](https://it.tulane.edu/virtual-private-network-vpn).
 
-### Server config
+### Essential Server config (!)
 Once connected to the server, before running weenix, you need to update your 
 PATH variable to point to the location of a critical piece of software (qemu).
 
