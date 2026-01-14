@@ -1,4 +1,6 @@
-# Connecting to Departmental Server (Backup Weenix development method)
+We have configured a departmental server which you can use to develop the
+projects for this course. This is the guide for connecting to it and ensuring
+that you are setup to do Weenix development on it.
 
 ## Install an X11 Server on your local machine
 
@@ -6,6 +8,9 @@ An X11 server is necessary to see the Weenix QEMU window when it is run.
 
 Follow the instructions in [Development Environment#X11 Server Setup](Development-Environment#X11-Server-Setup) to install an X11 server on your
 local machine.
+
+> This step is not strictly necessary for uthreads development, but you will
+definitely need to do it before you can develop Weenix.
 
 ## SSH
 
