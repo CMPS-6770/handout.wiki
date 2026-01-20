@@ -8,7 +8,7 @@ Also, it's important that your VFS code checks for as many errors as possible so
 
 The hard deadlines for S5FS are
 - CMPS 6770
-    - **Monday, April 6th**
+    - **Friday, April 3rd**
 - CMPS 4770
     - **Friday, April 24th**
 
