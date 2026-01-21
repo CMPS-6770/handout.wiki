@@ -178,8 +178,8 @@ to `uthread_join()` is made. Happily, since you are writing the scheduling mecha
 `uthread_cond_wait()` will not return randomly (as it might with
 *pthreads*).
 
-If you need a refresher on these subjects, please to consult the
-[readings and videos on threads](https://tulane.instructure.com/courses/2295369/pages/1-dot-7-threads).
+If you need a refresher on these subjects, please to consult our Processes and
+Threads slideset (available on Canvas).
 
 | ![get_file_block image](figures/life_cycle_threads.png) | Figure 1:
 Life cycle of a _uthread_ |
