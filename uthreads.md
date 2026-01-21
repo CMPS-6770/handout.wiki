@@ -277,7 +277,7 @@ the symbols in it right away, so tell it to wait for the "future shared
 library to load". Note that gdb will not be able to differentiate between the 
 different uthreads. If you need a refresher on gdb, we have put together a short section that you can find [here](Debugging#prerequisites). 
 
-**If you are using an M1-M4 Mac** (although we recommend you work on our departmental server for this assignment), you'll need to run `gdb` a bit differently:
+**If you are developing natively on an Apple Silicon Mac** (although we recommend you work on our departmental server or in our configured container), you'll need to run `gdb` a bit differently:
 - To run `gdb` on the `test` program, use `gdb-multiarch -ix test.gdb`.
 - Once you are in `gdb`, use `rt` instead of `run` to run the program.
 - You can use `gdb` normally otherwise.
