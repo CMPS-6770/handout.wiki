@@ -181,7 +181,7 @@ to `uthread_join()` is made. Happily, since you are writing the scheduling mecha
 If you need a refresher on these subjects, please to consult our Processes and
 Threads slideset (available on Canvas).
 
-| ![get_file_block image](figures/life_cycle_threads.png) | Figure 1:
+![get_file_block image](figures/life_cycle_threads.png) | Figure 1:
 Life cycle of a _uthread_ |
 
 Assumptions
