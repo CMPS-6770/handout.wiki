@@ -38,6 +38,21 @@ You can check that by running:
 
 If the result is `xhost not found`, you will need to install this on your system. The command to do so varies across distributions; you can probably find the right one by Google-ing. If you need any help with this, feel free to post on Ed.
 
+### Troubleshooting
+
+If you get an error saying:
+
+```
+gtk initialization failed
+```
+
+The solution depends on the OS you are running:
+
+- On **macOS**, go to another terminal (outside your container/SSH) and type `xhost +localhost`. If it still doesn't work, make sure you ticked the "Allow connections from network clients" option in XQuartz (see ["Developing Locally"](Developing-Locally-Guide))
+- On **Windows**, make sure VcXsrV is open.
+
+If none of these work, please post on Ed or reach out in hours.
+
 ## Development Environment Guides
 
 Once you have X11 installed, you should then proceed to the rest of your setup:
