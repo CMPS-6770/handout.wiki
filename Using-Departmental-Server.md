@@ -99,6 +99,31 @@ repository, ensure that weenix is compiled, then run:
 Note: You won't have much to display in the Weenix window until you implement 
 enough of the Procs assignment so that Weenix does not panic.
 
+## Using GDB
+
+To run gdb, ssh'd into the with X11 enabled, ensure that you are in your
+weenix repository and that weenix is compiled.
+
+The issue the command:
+
+`./weenix -d gdb`
+
+If you see a "Failed to connect..." window,
+
+![weenix gdb failed to connect](./figures/weenix-gdb-1.png)
+
+wait until a qemu-kvm window pops up:
+
+![weenix gdb qemu-kdm](./figures/weenix-gdb-2.png)
+
+Once this window pops up, then click on yes for the first window 
+("Attempt to reconnect?").
+
+This will then allow the qemu window to be displayed and gdb will launch with
+weenix running.
+
+![weenix gdb launched](./figures/weenix-gdb-3.png)
+
 ## VSCode SSH and Weenix
 
 You can use VSCode to connect to our departmental server through `ssh`. See
@@ -110,9 +135,9 @@ forwarding. **You must open a separate terminal window and SSH into our
 departmental server with X11 forwarding enabled. You will run Weenix through 
 this terminal.**
 
-# FAQs/Troubleshooting
+# Troubleshooting
 
-* If you get an error saying:
+If you get an error saying:
 
 ```
 gtk initialization failed
