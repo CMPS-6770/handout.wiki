@@ -24,6 +24,9 @@ to see Weenix when you run it.
 1. Download and install [XQuartz](https://www.xquartz.org/). Run the installer, and allow the app to make changes when prompted. You may need to log out and log back in to your system to apply changes.
 2. Run XQuartz from the application menu. Once it opens, go to the menu bar at the top of your screen and select **XQuartz > Settings**. Go to the Security tab and check the box labeled "Allow connections from network clients". This will allow the container to connect to your X server.
 3. You can now quit XQuartz; it should re-open automatically when you run Weenix.
+4. Open a terminal locally on your mac and run the command `xhost +localhost`.
+You may (likely will) need to rerun this command every time you reboot your 
+computer for the X11 connection to work.
 
 ### Windows
 1. Download and install [VcXsrv](https://sourceforge.net/projects/vcxsrv/). Follow the instructions and use default settings.
