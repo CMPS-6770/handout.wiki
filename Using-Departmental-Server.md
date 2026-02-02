@@ -86,23 +86,18 @@ Then exit and log back into the server. Now you are all set to run Weenix.
 
 ## Running Weenix
 
-To run Weenix and see it on your local machine, you will need to have two
-terminals ssh'd into our server, one to run Weenix, and a second to run
-`vncviewer` which will forward the graphics.
+To run Weenix and see it on your local machine, once you have performed the
+[X11 Server Setup](Development-Environment#X11-Server-Setup), ssh into the
+server with X11 forwarding enabled (using the `'-Y'` flag, see 
+[SSH instructions](Using-Departmental-Server#SSH)). Navigate into your weenix
+repository, ensure that weenix is compiled, then run:
 
-In the first terminal, you will `make` and run weenix `./weenix -n`.
+`./weenix -n`
 
-![weenix vncport](./figures/weenix-vncport.png)
+![weenix on server](./figures/weenix-server.png)
 
-In the second terminal (this one must have X11 fowarding enabled), you will
-run `vncviewer localhost:[vncportnum]`
-
-![vnc viewr](./figures/vncviewer.png)
-
-This will open up a window on your local machine to view your running Weenix.
-
-Note: You won't have a Weenix window to display until you implement enough of 
-the Procs assignment so that Weenix does not panic.
+Note: You won't have much to display in the Weenix window until you implement 
+enough of the Procs assignment so that Weenix does not panic.
 
 ## VSCode SSH and Weenix
 
