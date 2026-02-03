@@ -56,6 +56,26 @@ The solution depends on the OS you are running:
 
 If none of these work, please post on Ed or reach out in hours.
 
+---
+
+If you see errors concerning xterm when you try to run weenix in gdb:
+
+```
+amaus@itcsamaus1p01:~/os/weenix-amaus$ ./weenix -n -d gdb
+QEMU is listening for GDB connections on port 57324
+/usr/bin/gdb
+Starting vncviewer listening on port 30110 for qemu
+xterm: Xt error: Can't open display:
+xterm: DISPLAY is not set
+GNU gdb (GDB) Rocky Linux 8.2-20.el8.0.1
+```
+
+You do not have X11 forwarding enabled for this ssh session. 
+
+Log out of the server and ssh back in, passing the `-Y` flag to ssh:
+
+`ssh -Y <username>@cmps-lab.cs.tulane.edu`
+
 ## Development Environment Guides
 
 Once you have X11 installed, you should then proceed to the rest of your setup:
