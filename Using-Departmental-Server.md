@@ -129,23 +129,10 @@ weenix running.
 You can use VSCode to connect to our departmental server through `ssh`. See
 the Our Development Server page in Module 0 of canvas.
 
-Note that while you can directly edit the files through VSCode, you will not
+### Must use external terminal to run Weenix 
+
+While you can directly edit the files through VSCode, you will not
 be able to run Weenix through the VSCode terminal due to the need for X11
 forwarding. **You must open a separate terminal window and SSH into our
 departmental server with X11 forwarding enabled. You will run Weenix through 
 this terminal.**
-
-# Troubleshooting
-
-If you get an error saying:
-
-```
-gtk initialization failed
-```
-
-The solution depends on the OS you are running:
-
-- On **macOS**, go to another terminal (outside your container/SSH) and type `xhost +localhost`. If it still doesn't work, make sure you ticked the "Allow connections from network clients" option in XQuartz (see ["Developing Locally"](Developing-Locally-Guide))
-- On **Windows**, make sure VcXsrV is open.
-
-If none of these work, please post on Ed or reach out in hours.
