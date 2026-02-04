@@ -109,5 +109,5 @@ If you see the following window when using gdb on the server,
 
 ![weenix gdb failed to connect](./figures/weenix-gdb-0.png)
 
-this isn't an error. See the [Using GDB](Using-Departmental-Server:Using-GDB) on
+this isn't an error. See the [Using GDB](Using-Departmental-Server#Using-GDB) on
 our departmental server guide.
