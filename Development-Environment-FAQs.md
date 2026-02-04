@@ -14,7 +14,7 @@ If you see the following error after running `./weenix -n`:
 QEMU error: Could not initialize SDL(No available video device) - exiting
 ```
 
-Make sure that you have installed an X server as described in the [X11 Server Setup](Development-Environment#X11-Server-Setup) instructions. 
+Make sure that you have installed an X server as described in the [X11 Server Setup](Development-Environment#x11-server-setup) instructions. 
 
 # ./weenix: Permission denied
 
@@ -46,7 +46,7 @@ gtk initialization failed
 
 The solution depends on the OS you are running:
 
-- On **macOS**, go to another terminal (outside your container/SSH) and type `xhost +localhost`. If it still doesn't work, make sure you ticked the "Allow connections from network clients" option in XQuartz (see the [X11 Server Setup](Development-Environment#X11-Server-Setup) instructions)
+- On **macOS**, go to another terminal (outside your container/SSH) and type `xhost +localhost`. If it still doesn't work, make sure you ticked the "Allow connections from network clients" option in XQuartz (see the [X11 Server Setup](Development-Environment#x11-server-setup) instructions)
 - On **Windows**, make sure VcXsrV is open.
 - On **Linux**, if you are using the container, exit it and open `docker-run-container.sh` in your favorite text editor. Change the third to last line from `-e DISPLAY=host.docker.internal:0 \` to: `-e DISPLAY=:1 \`
 
@@ -81,10 +81,10 @@ The issue is with X11 forwarding.
 0. If you are attemping to run weenix through a VSCode terminal, it will not
 work. Open up a terminal outside of VSCode and try again.
 
-1. Ensure you have followed the [X11 Server Setup](Development-Environment#X11-Server-Setup) instructions.
+1. Ensure you have followed the [X11 Server Setup](Development-Environment#x11-server-setup) instructions.
 
 2. If you are working on our development server, ensure that you SSH'd into it
-with X11 forwarding enabled. See [SSH instructions](Using-Departmental-Server#SSH)
+with X11 forwarding enabled. See [SSH instructions](Using-Departmental-Server#ssh)
 in our Departmental Server Guide.
 
 3. If neither of the above resolve the issue, you may need to set your `DISPLAY`
@@ -109,5 +109,5 @@ If you see the following window when using gdb on the server,
 
 ![weenix gdb failed to connect](./figures/weenix-gdb-0.png)
 
-this isn't an error. See the [Using GDB](Using-Departmental-Server#Using-GDB) on
-our departmental server guide.
+this isn't an error. See the [Using GDB](Using-Departmental-Server#using-gdb)
+section on our departmental server guide.

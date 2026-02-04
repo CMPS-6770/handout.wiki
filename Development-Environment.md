@@ -50,7 +50,8 @@ Once you have X11 installed, you should then proceed to the rest of your setup:
 
 # FAQs/Troubleshooting
 
-Please see our [Development Environment FAQs](Development-Environment-FAQs) for a common set of issues and their
-solutions.
+We have collected a set of common issues and their solutions in a 
+[Development Environment FAQ](Development-Environment-FAQs). If you encounter
+an issue, check this resource for a solution!
 
 If you encounter an issue that isn't resolved there, please post to EdStem!
