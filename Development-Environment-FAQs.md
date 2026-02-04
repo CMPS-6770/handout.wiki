@@ -2,6 +2,21 @@ Below are some common issues and guides to troubleshooting them. If you run
 into a different issue, or these solutions don't work, please post on EdStem or
 reach out in office hours.
 
+# qemu-kvm: command not found
+
+If you are working on the Departmental server and see the following error after
+running `./weenix -n`:
+
+```
+Starting vncviewer listening on port 21559 for qemu
+./weenix: line 96: qemu-kvm: command not found
+```
+
+You need to add the location of `qemu-kvm` to you path. 
+
+See the [Essential Server Config](Using-Departmental-Server#essential-server-config-)
+section of the Departmental Server Guide.
+
 # Cursor stuck in QEMU
 
 If your cursor gets stuck within QEMU, you can hold `CTRL + ALT` to regain full control of the cursor and move it outside of QEMU.
