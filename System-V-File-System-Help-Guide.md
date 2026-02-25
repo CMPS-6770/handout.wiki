@@ -89,6 +89,7 @@ It will be helpful to refer to `s5fs.h`. It contains a variety of structs and ma
 		- You can find how these are used by searching up `dbg(...)` which should give you the different files (such as the testing files) that debug printouts are used in
 	- You can find a list of possible flags in `debug.h`
 - A tool has been provided to you for helping you examine your disk without running weenix, `fsmaker`
+	- Run `./fsmaker -i disk0.img` to start fsmaker in interactive mode to explore disk0.
 	- Run `./fsmaker -h` to see how to use it
 # FAQs
 The following questions (and more) can be viewed on the [Files and Memory Wiki](Files-and-Memory-Wiki)
