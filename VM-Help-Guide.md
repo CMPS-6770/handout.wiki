@@ -107,9 +107,8 @@ A general recommendation for these functions is to draw it out. Visualizing it s
 # Pagefaults
 - There are macros related to this section and can be found in the "Macros" section of the handout
 ## `handle_pagefault()`
-- `handle_pagefault()` is a function call that, well, handles pagefaults. More specifically, a `handle_pagefault()` is the protocol that occurs when a program tries to access an area of memory that is not currently located on the system RAM. It might be easier to think of `handle_pagefault()` as a function that takes in a virtual address and associates it with a physical one
-	- Another way to think about it is that the hardware cannot find a physical address mapping for a given virtual address (pagetable translation)
-		- For example, user process Chris tries to access virtual address `0x1234...` but that address isn't in his pagetable. This causes an interrupt that leads to `handle_pagefault()`. The job of this function is to add the mapping to Chris's pagetable (or explode if there's an error)
+- `handle_pagefault()` is a function call that, well, handles pagefaults. More specifically, a `handle_pagefault()` is the protocol that occurs when a program tries to access a virtual address that is not in its page table. It might be easier to think of `handle_pagefault()` as a function that takes in a virtual address and associates it with a physical one
+	- For example, user process Chris tries to access virtual address `0x1234...` but that address isn't in his pagetable. This causes an interrupt that leads to `handle_pagefault()`. The job of this function is to add the mapping to Chris's pagetable (or explode if there's an error)
 - When `handle_pagefault()` gets an address, it first checks to see if the address corresponds to a valid page. If it doesn't, then it segfaults.
 - `handle_pagefault()` then checks to see if the page can be accessed in the manner specified by the flags
 	- If the address was being written to, but the process doesn't have write privilege at the address then there should be a segfault. To check for valid privileges, refer to the vmarea's permission flags, which are given in the "Macros" section in this handout
